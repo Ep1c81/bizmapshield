@@ -24,7 +24,11 @@ export default async function handler(req, res) {
   const fields = ["name", "business", "zone", "business_type", "plan", "phone"];
   const payload = Object.fromEntries(fields.map((field) => [field, typeof input[field] === "string" ? input[field].trim() : ""]));
   payload.consent = input.consent === true;
+  payload.consent_whatsapp = input.consent_whatsapp === true;
   payload.website_url = typeof input.website_url === "string" ? input.website_url : "";
+  if (payload.consent_whatsapp && !payload.phone) {
+    return res.status(400).json({ error: "WhatsApp number required" });
+  }
   if (!payload.consent || !payload.name || !payload.business || !payload.zone || !payload.business_type) {
     return res.status(400).json({ error: "Missing required fields or consent" });
   }
@@ -39,7 +43,8 @@ export default async function handler(req, res) {
       console.error("[shieldy-bridge] CRM responded", response.status);
       return res.status(502).json({ error: "CRM temporarily unavailable" });
     }
-    return res.status(200).json({ ok: true });
+    const result = await response.json().catch(() => ({}));
+    return res.status(200).json({ ok: true, trial: typeof result.trial === "string" ? result.trial : undefined });
   } catch (error) {
     console.error("[shieldy-bridge] CRM connection failed", error instanceof Error ? error.message : "unknown");
     return res.status(502).json({ error: "CRM temporarily unavailable" });
