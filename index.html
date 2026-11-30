@@ -97,7 +97,7 @@
       "offers": {
         "@type": "Offer",
         "name": "Prueba gratis de 14 días del plan Pro",
-        "description": "14 días del plan Pro sin costo: stand NFC/QR, monitoreo de reseñas y alertas de reseñas negativas. Al terminar, el cliente decide si continúa con el plan Pro (₡19,900 + ₡9,900/mes). Sin contratos.",
+        "description": "14 días del plan Pro sin costo con tarjetas NFC/QR, monitoreo de reseñas y alertas de reseñas negativas. Si el cliente continúa con el plan Pro (₡19,900 + ₡9,900/mes), se instala el stand NFC; si no, se retiran las tarjetas. Sin contratos.",
         "price": "0",
         "priceCurrency": "CRC",
         "eligibleDuration": {
@@ -631,6 +631,9 @@
   .trial-badge { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: #15803d; background: rgba(37,211,102,0.14); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
   .trial-title { font-family: var(--font-display); font-size: clamp(20px, 3vw, 24px); font-weight: 800; color: var(--navy); letter-spacing: -0.01em; line-height: 1.2; }
   .trial-text { font-size: 15px; color: var(--ink-2); line-height: 1.55; margin-top: 6px; }
+  .trial-text a { color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  .trial-text a:hover { color: var(--red); }
+  .trial-text a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; border-radius: 4px; }
   .trial-banner .price-cta { flex-shrink: 0; width: 100%; }
   @media (min-width: 720px) { .trial-banner .price-cta { width: auto; } }
   .iva-note { text-align: center; margin-top: 32px; font-size: 13px; font-weight: 700; color: var(--ink-3); letter-spacing: 0.3px; }
@@ -1481,7 +1484,7 @@
       <div>
         <span class="trial-badge">Prueba gratis</span>
         <h3 class="trial-title">14 días gratis</h3>
-        <p class="trial-text">Prueba el <strong>plan Pro</strong> completo: stand NFC/QR, monitoreo de reseñas y alertas de reseñas negativas. <strong>₡0 durante 14 días.</strong> Al terminar, tú decides si sigues con el Pro (₡19,900 + ₡9,900/mes). Sin contratos.</p>
+        <p class="trial-text">Prueba el <strong>plan Pro</strong> completo con tarjetas NFC/QR, monitoreo de reseñas y alertas de reseñas negativas. <strong>₡0 durante 14 días.</strong> Si sigues con el Pro (₡19,900 + ₡9,900/mes), instalamos tu stand; si no, retiramos las tarjetas. Sin contratos. <a href="legal.html#prueba-gratis">Ver condiciones</a>.</p>
       </div>
       <a href="https://wa.me/50663889598?text=Hola%2C%20quiero%20la%20prueba%20gratis%20de%2014%20d%C3%ADas%20del%20plan%20Pro%20de%20BizMapShield"
          target="_blank" rel="noopener" class="price-cta primary" data-cta="pricing_trial">
