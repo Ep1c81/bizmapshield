@@ -626,6 +626,13 @@
   .price-cta.secondary:hover, .price-cta.secondary:focus-visible { border-color: var(--navy); background: var(--navy); color: var(--white); }
 
   /* ---------- IVA note & payment methods ---------- */
+  .trial-banner { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; max-width: 1100px; margin: 0 auto 32px; padding: 24px 22px; background: var(--white); border: 1.5px solid rgba(37,211,102,0.55); border-radius: var(--radius); box-shadow: var(--shadow-md); }
+  @media (min-width: 720px) { .trial-banner { flex-direction: row; justify-content: space-between; text-align: left; padding: 24px 30px; } }
+  .trial-badge { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: #15803d; background: rgba(37,211,102,0.14); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .trial-title { font-family: var(--font-display); font-size: clamp(20px, 3vw, 24px); font-weight: 800; color: var(--navy); letter-spacing: -0.01em; line-height: 1.2; }
+  .trial-text { font-size: 15px; color: var(--ink-2); line-height: 1.55; margin-top: 6px; }
+  .trial-banner .price-cta { flex-shrink: 0; width: 100%; }
+  @media (min-width: 720px) { .trial-banner .price-cta { width: auto; } }
   .iva-note { text-align: center; margin-top: 32px; font-size: 13px; font-weight: 700; color: var(--ink-3); letter-spacing: 0.3px; }
   .payment-methods { position: relative; isolation: isolate; overflow: hidden; max-width: 900px; margin: 40px auto 0; padding: 30px 22px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); text-align: center; }
   @media (min-width: 720px) { .payment-methods { padding: 34px 32px; } }
@@ -1468,6 +1475,18 @@
       <span class="section-label">Inversión</span>
       <h2>Elige tu nivel de <span class="red">dominio</span></h2>
       <p>Empieza con el stand NFC y crece cuando quieras. Sin contratos, sin letra pequeña.</p>
+    </div>
+
+    <div class="trial-banner reveal">
+      <div>
+        <span class="trial-badge">Prueba gratis</span>
+        <h3 class="trial-title">Pruébalo 14 días sin costo</h3>
+        <p class="trial-text">Comprueba cómo las tarjetas NFC/QR te consiguen más reseñas en Google antes de pagar. <strong>₡0 durante 14 días.</strong></p>
+      </div>
+      <a href="https://wa.me/50663889598?text=Hola%2C%20quiero%20la%20prueba%20gratis%20de%2014%20d%C3%ADas%20de%20BizMapShield"
+         target="_blank" rel="noopener" class="price-cta primary" data-cta="pricing_trial">
+        Empezar prueba gratis
+      </a>
     </div>
 
     <div class="pricing-grid">
