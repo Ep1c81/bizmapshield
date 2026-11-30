@@ -51,7 +51,7 @@
 <meta name="twitter:image" content="https://bizmapshieldcr.com/assets/og-image.png" />
 <meta name="twitter:image:alt" content="BizMapShield — Domina tu Mapa. Multiplica tus Clientes." />
 
-<!-- Structured data: business, product offers and site -->
+<!-- Structured data: business, service and site -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,12 +59,12 @@
     {
       "@type": "LocalBusiness",
       "@id": "https://bizmapshieldcr.com/#business",
-      "name": "BizMapShield",
+      "name": "BizMapShield CR",
       "url": "https://bizmapshieldcr.com/",
       "logo": "https://bizmapshieldcr.com/assets/favicon-512.png",
       "image": "https://bizmapshieldcr.com/assets/og-image.png",
       "description": "Stands y tarjetas NFC con código QR de respaldo que llevan a tus clientes directo a dejar su reseña en Google con un toque. Más reseñas de 5 estrellas y mejor posición en Google Maps para negocios locales en Costa Rica.",
-      "telephone": "+506 6388 9598",
+      "telephone": "+50663889598",
       "email": "premium@auralinkdigital.com",
       "address": {
         "@type": "PostalAddress",
@@ -72,70 +72,43 @@
         "addressRegion": "San José",
         "addressCountry": "CR"
       },
-      "areaServed": [
-        { "@type": "AdministrativeArea", "name": "Gran Área Metropolitana" },
-        { "@type": "Country", "name": "Costa Rica" }
-      ],
+      "areaServed": "Gran Área Metropolitana, Costa Rica",
       "priceRange": "₡19,900 – ₡39,900",
       "currenciesAccepted": "CRC",
       "paymentAccepted": "SINPE Móvil, Transferencia bancaria, Efectivo",
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "sales",
-        "telephone": "+506 6388 9598",
+        "telephone": "+50663889598",
         "url": "https://wa.me/50663889598",
         "availableLanguage": ["es"],
         "areaServed": "CR"
       }
     },
     {
-      "@type": "Product",
-      "@id": "https://bizmapshieldcr.com/#product",
-      "name": "Stand NFC BizMapShield",
-      "description": "Stand NFC con código QR de respaldo que abre la página oficial de reseñas de Google de tu negocio en 3 segundos. Incluye instalación y configuración.",
-      "image": "https://bizmapshieldcr.com/assets/og-image.png",
-      "brand": { "@type": "Brand", "name": "BizMapShield" },
-      "category": "Stands y tarjetas NFC para reseñas de Google",
-      "offers": [
-        {
-          "@type": "Offer",
-          "name": "Básico",
-          "description": "1 Stand NFC, código QR de respaldo, configuración y optimización de Google Business. Pago único.",
-          "price": "19900",
-          "priceCurrency": "CRC",
-          "availability": "https://schema.org/InStock",
-          "url": "https://bizmapshieldcr.com/#pricing",
-          "seller": { "@id": "https://bizmapshieldcr.com/#business" }
+      "@type": "Service",
+      "@id": "https://bizmapshieldcr.com/#service",
+      "name": "Tarjetas NFC/QR de reseñas de Google",
+      "serviceType": "Reputation management",
+      "description": "Stands y tarjetas NFC con código QR de respaldo que abren la página oficial de reseñas de Google de tu negocio en 3 segundos. Incluye instalación y configuración.",
+      "url": "https://bizmapshieldcr.com/",
+      "provider": { "@id": "https://bizmapshieldcr.com/#business" },
+      "areaServed": "Gran Área Metropolitana, Costa Rica",
+      "offers": {
+        "@type": "Offer",
+        "name": "Prueba gratis de 14 días",
+        "description": "Prueba gratis de 14 días.",
+        "price": "0",
+        "priceCurrency": "CRC",
+        "eligibleDuration": {
+          "@type": "QuantitativeValue",
+          "value": 14,
+          "unitCode": "DAY"
         },
-        {
-          "@type": "Offer",
-          "name": "Pro",
-          "description": "Stand inicial + monitoreo de reseñas, reporte mensual y alertas. ₡19,900 pago único + ₡9,900 al mes.",
-          "price": "19900",
-          "priceCurrency": "CRC",
-          "priceSpecification": [
-            { "@type": "UnitPriceSpecification", "name": "Stand e instalación (pago único)", "price": "19900", "priceCurrency": "CRC" },
-            { "@type": "UnitPriceSpecification", "name": "Mantenimiento mensual", "price": "9900", "priceCurrency": "CRC", "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitCode": "MON" } }
-          ],
-          "availability": "https://schema.org/InStock",
-          "url": "https://bizmapshieldcr.com/#pricing",
-          "seller": { "@id": "https://bizmapshieldcr.com/#business" }
-        },
-        {
-          "@type": "Offer",
-          "name": "Premium",
-          "description": "Gestión total de reputación, respuesta a reseñas y hasta 4 sucursales. ₡39,900 pago único + ₡39,900 al mes.",
-          "price": "39900",
-          "priceCurrency": "CRC",
-          "priceSpecification": [
-            { "@type": "UnitPriceSpecification", "name": "Stand e instalación (pago único)", "price": "39900", "priceCurrency": "CRC" },
-            { "@type": "UnitPriceSpecification", "name": "Gestión total mensual", "price": "39900", "priceCurrency": "CRC", "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitCode": "MON" } }
-          ],
-          "availability": "https://schema.org/InStock",
-          "url": "https://bizmapshieldcr.com/#pricing",
-          "seller": { "@id": "https://bizmapshieldcr.com/#business" }
-        }
-      ]
+        "availability": "https://schema.org/InStock",
+        "url": "https://bizmapshieldcr.com/#pricing",
+        "seller": { "@id": "https://bizmapshieldcr.com/#business" }
+      }
     },
     {
       "@type": "WebSite",
