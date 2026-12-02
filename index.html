@@ -264,6 +264,8 @@
   .hero-proof-link { color: var(--gold); font-weight: 700; white-space: nowrap; }
   .testimonial-link { display: inline-block; margin-top: 16px; font-weight: 700; color: var(--red-dark); text-decoration: none; }
   .testimonial-link:hover, .testimonial-link:focus-visible { text-decoration: underline; }
+  .testimonial-score { font-family: var(--font-display); font-weight: 800; color: var(--navy); letter-spacing: 0; margin-left: 4px; }
+  .testimonial-source { margin-top: 12px; font-size: 12px; color: var(--ink-2); }
   .hero-trust { display: flex; gap: 10px 22px; margin-top: 22px; flex-wrap: wrap; }
   @media (max-width: 559px) {
     .hero { padding-top: 28px; }
@@ -674,6 +676,10 @@
     .m-cta-main { flex: 1; justify-content: center; min-height: 48px; }
     .m-cta-sec { flex: 0 0 auto; min-height: 48px; display: inline-flex; align-items: center; padding: 0 12px; color: var(--navy); font-weight: 700; font-size: 14px; text-decoration: none; }
     .js .wa-float { display: none; }
+    /* Shieldy launcher would sit on top of the hero text: show it with the sticky bar instead.
+       An open panel (e.g. from the top-strip trial link) always stays visible. */
+    #shieldy-root { transition: opacity 0.25s, visibility 0.25s; }
+    html.js:not(.past-hero) #shieldy-root:not(:has(#shieldy-panel:not([hidden]))) { opacity: 0; visibility: hidden; pointer-events: none; }
   }
 
   /* Hover feedback only where a real pointer hovers (no sticky hover after a tap).
@@ -1289,16 +1295,17 @@
       </div>
 
       <div class="testimonial testimonial--featured glass reveal reveal-3d">
-        <span class="testimonial-kicker">Caso de éxito · De 4 a 34+ reseñas en Google</span>
-        <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
-        <p class="testimonial-text">"Desde que implementamos el sistema en NS Barbershop, los clientes se quedan impresionados al tocar el stand con su celular. Las reseñas de 5 estrellas subieron orgánicamente sin esfuerzo."</p>
+        <span class="testimonial-kicker">Caso de éxito · De 1 a 35 reseñas en Google</span>
+        <div class="testimonial-stars" role="img" aria-label="Calificación de 5.0 en Google">★★★★★ <span class="testimonial-score">5.0</span></div>
+        <p class="testimonial-text">NS Barber Shop: de 1 a 35 reseñas en Google. 34 nuevas opiniones de clientes durante el proyecto con BizMapShield.</p>
         <div class="testimonial-author">
           <div class="testimonial-avatar" aria-hidden="true">✂️</div>
           <div>
-            <div class="testimonial-name">Equipo NS Barbershop</div>
-            <div class="testimonial-role">Barbería · Costa Rica</div>
+            <div class="testimonial-name">NS Barber Shop</div>
+            <div class="testimonial-role">Barbería · Escazú</div>
           </div>
         </div>
+        <p class="testimonial-source">Fuente: registro del proyecto de BizMapShield.</p>
       </div>
 
     </div>
@@ -1430,7 +1437,7 @@
     <div class="guarantee-box reveal">
       <span class="guarantee-icon" aria-hidden="true">🛡️</span>
       <h3>Garantía de 30 días</h3>
-      <p>Si en los 30 días desde la instalación no consigues al menos <strong>10 reseñas nuevas de 5 estrellas</strong> con BizMapShield, te devolvemos el 100% de lo pagado y te quedas con el stand. Condiciones en nuestra <a href="legal.html#reembolso">Política de Reembolso</a>.</p>
+      <p>Si en los 30 días desde la instalación no consigues al menos <strong>10 reseñas nuevas en Google</strong> con BizMapShield (cuenta cualquier calificación), te devolvemos el 100% de lo pagado y te quedas con el stand. Condiciones en nuestra <a href="legal.html#reembolso">Política de Reembolso</a>.</p>
     </div>
   </div>
 </section>
@@ -1471,7 +1478,7 @@
       </details>
       <details class="faq-item">
         <summary>¿Cómo funciona la garantía de 30 días?</summary>
-        <p>Si en 30 días no consigues al menos 10 reseñas nuevas de 5 estrellas, te devolvemos el 100% de tu dinero y te quedas con el stand. Detalles en nuestra <a href="legal.html#reembolso">Política de Reembolso</a>.</p>
+        <p>Si en 30 días no consigues al menos 10 reseñas nuevas en Google, de cualquier calificación, te devolvemos el 100% de tu dinero y te quedas con el stand. Detalles en nuestra <a href="legal.html#reembolso">Política de Reembolso</a>.</p>
       </details>
       <details class="faq-item">
         <summary>¿Cuánto tarda y cómo pago?</summary>
@@ -1664,6 +1671,7 @@
   const heroEl = document.querySelector('.hero');
   const setMCta = (show) => {
     mCta.classList.toggle('show', show);
+    document.documentElement.classList.toggle('past-hero', show); // phones: Shieldy launcher waits until the hero is gone
     mCta.setAttribute('aria-hidden', show ? 'false' : 'true');
     mCta.querySelectorAll('a').forEach(a => a.tabIndex = show ? 0 : -1);
   };

@@ -99,6 +99,7 @@ figcaption { font-size: 14px; color: var(--ink-2); margin-top: 8px; }
 .card img { border-radius: 14px; }
 .stat-row { display: flex; flex-wrap: wrap; gap: 10px 22px; font: 800 22px var(--font-display); color: var(--navy); }
 .stat-row small { display: block; font: 600 13px var(--font-body); color: var(--ink-2); }
+.card .src { font-size: 13px !important; color: #64748b !important; }
 
 /* FAQ */
 .faq details { border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; background: #fff; }
