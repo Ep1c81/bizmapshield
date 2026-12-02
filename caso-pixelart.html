@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Caso PixelArtCR: de 3.8 a 4.2 estrellas en Google en un mes — BizMapShield</title>
 <meta name="description" content="Cómo PixelArtCR, imprenta en Santa Ana, pasó de 3.8 a 4.2 estrellas en Google en un mes con la tarjeta NFC + QR de BizMapShield. Datos públicos de Google Maps." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0d1b2a" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="canonical" href="https://bizmapshieldcr.com/caso-pixelart.html" />
 <meta property="og:type" content="article" />
+<meta property="og:site_name" content="BizMapShield" />
+<meta property="og:locale" content="es_CR" />
 <meta property="og:title" content="PixelArtCR: de 3.8 a 4.2 estrellas en un mes" />
 <meta property="og:description" content="Caso real de BizMapShield en Santa Ana. Tarjeta NFC + QR que lleva al cliente a la página de reseñas del negocio." />
 <meta property="og:image" content="https://bizmapshieldcr.com/assets/caso-pixelart.png" />
@@ -19,6 +22,61 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
 <script src="assets/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://bizmapshieldcr.com/caso-pixelart.html#article",
+      "headline": "PixelArtCR: de 3.8 a 4.2 estrellas en Google en un mes",
+      "description": "Cómo PixelArtCR, imprenta en Santa Ana, pasó de 3.8 a 4.2 estrellas en Google en un mes con la tarjeta NFC + QR de BizMapShield. Datos públicos de Google Maps.",
+      "inLanguage": "es-CR",
+      "datePublished": "2026-11-11",
+      "dateModified": "2026-12-02",
+      "mainEntityOfPage": "https://bizmapshieldcr.com/caso-pixelart.html",
+      "image": "https://bizmapshieldcr.com/assets/caso-pixelart.png",
+      "author": {
+        "@id": "https://bizmapshieldcr.com/#business"
+      },
+      "publisher": {
+        "@id": "https://bizmapshieldcr.com/#business"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://bizmapshieldcr.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Casos de éxito",
+          "item": "https://bizmapshieldcr.com/casos-de-exito.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Caso PixelArtCR",
+          "item": "https://bizmapshieldcr.com/caso-pixelart.html"
+        }
+      ]
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://bizmapshieldcr.com/#business",
+      "name": "BizMapShield CR",
+      "url": "https://bizmapshieldcr.com/",
+      "logo": "https://bizmapshieldcr.com/assets/favicon-512.png",
+      "telephone": "+50663889598"
+    }
+  ]
+}
+</script>
 <style>
   :root {
     --red: #d81f26; --red-dark: #a5171c; --navy: #0d1b2a; --navy-light: #1b2a3d;
@@ -58,6 +116,7 @@
   h1 span { color: var(--gold-bright); }
   .lead { font-size: 18px; color: #dbe4ef; max-width: 560px; }
   .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .hero picture { display: block; width: 100%; max-width: 440px; justify-self: center; }
   .hero img { width: 100%; max-width: 440px; height: auto; border-radius: var(--radius); box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); justify-self: center; }
 
   /* Stats */
@@ -126,8 +185,11 @@
           <a class="btn btn-ghost" href="./#como-funciona">Ver cómo funciona</a>
         </div>
       </div>
-      <img src="assets/caso-pixelart.png" width="1080" height="1350"
+      <picture>
+        <source type="image/webp" srcset="assets/caso-pixelart-540.webp 540w, assets/caso-pixelart.webp 1080w" sizes="(min-width: 760px) 440px, 100vw" />
+        <img src="assets/caso-pixelart.png" width="1080" height="1350" fetchpriority="high" decoding="async"
            alt="Pasó en Santa Ana: PixelArtCR pasó de 3.8 estrellas en Google el 11 de octubre a 4.2 el 11 de noviembre, con 16 reseñas y 6 nuevas." />
+      </picture>
     </div>
   </section>
 
@@ -182,6 +244,7 @@
 
 <footer>
   <div class="container">
+    <p><a href="casos-de-exito.html">Todos los casos de éxito</a> · <a href="tarjetas-nfc-resenas-google-costa-rica.html">Tarjetas NFC para reseñas de Google</a> · <a href="como-conseguir-mas-resenas-en-google.html">Cómo conseguir más reseñas</a></p>
     <p>© 2026 BizMapShield · <a href="legal.html#terminos">Términos</a> · <a href="legal.html#privacidad">Privacidad</a></p>
     <p>BizMapShield no representa ni está afiliado a Google LLC.</p>
   </div>
