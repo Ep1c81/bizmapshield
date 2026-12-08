@@ -6,21 +6,23 @@ Property: `G-H999LY10ZN`. All tracking lives in [`assets/analytics.js`](assets/a
 
 | Event | When | Key params |
 |---|---|---|
-| `generate_lead` | Any click on a WhatsApp (`wa.me`), `tel:` or `mailto:` link, anywhere on any page (including Shieldy's WhatsApp buttons), plus the hero diagnosis form submit. **This is the `whatsapp_clicked` event** when `method = whatsapp`: it means WhatsApp was opened, not that a message was sent | `method` (`whatsapp` / `phone` / `email`), `cta_location` (`hero_diagnostico`, `navbar`, `roi_calculator`, `pricing_basico` / `pricing_pro` / `pricing_premium`, `faq`, `final_cta`, `sticky_bar`, `floating`, `footer`, `shieldy`, `card`…), `link_text` |
-| `diagnosis_started` | First focus on the hero diagnosis field, or Shieldy's diagnosis form is opened | `source` (`hero` / `shieldy`) |
-| `diagnosis_submitted` | Hero diagnosis form submitted (opens WhatsApp), or Shieldy form passes browser validation and is sent | `source`, `form_filled` (hero only: `yes` / `no`) |
-| `shieldy_lead_saved` | `/api/shieldy-lead` confirmed the CRM saved the lead, or that it already existed | `status` (`created` / `existing`) |
-| `shieldy_lead_failed` | The lead was **not** confirmed (invalid data, CRM down, timeout, spam check, rate limit) | `reason` (`invalid`, `failed`, `skipped`, `rate_limited`, `timeout`, `network`, `http_<code>`) |
-| `pricing_plan_clicked` | A plan's WhatsApp button in the pricing section (sent together with that click's `generate_lead`) | `plan` (`basico` / `pro` / `premium`), `method` |
-| `view_pricing` | "Ver precios" link under the hero form or in the mobile sticky bar | `cta_location` (`hero_diagnostico`, `sticky_bar`) |
-| `view_how_it_works` | "Ver cómo funciona" button in the hero | `cta_location` (`hero`) |
+| `generate_lead` | Any click on a WhatsApp (`wa.me`), `tel:` or `mailto:` link, anywhere on any page (including Shieldy's WhatsApp buttons), plus the diagnosis form submit (final CTA section). **This is the `whatsapp_clicked` event** when `method = whatsapp`: it means WhatsApp was opened, not that a message was sent | `method` (`whatsapp` / `phone` / `email`), `cta_location` (`hero`, `package_esencial` / `package_crecimiento` / `package_profesional` / `package_corporativo`, `solution_builder`, `corporativo`, `shieldy_design`, `diagnostico`, `navbar`, `roi_calculator`, `pricing_basico` / `pricing_pro` / `pricing_premium`, `faq`, `final_cta`, `sticky_bar`, `floating`, `footer`, `shieldy`, `card`…), `link_text` |
+| `diagnosis_started` | First focus on the diagnosis field | `source` (`final_cta`; `hero` before December 2026) |
+| `diagnosis_submitted` | Diagnosis form submitted (opens WhatsApp) | `source`, `form_filled` (`yes` / `no`) |
+| `shieldy_lead_saved` | `/api/shieldy-lead` accepted a lead from Shieldy's quote form | `source` (`design`) |
+| `shieldy_lead_failed` | The quote-form lead was **not** saved | `source` (`design`) |
+| `solution_builder_start` | First interaction with the "Diseñá tu sistema" builder (once per page view) | `business_type` |
+| `shieldy_design_start` / `shieldy_design_complete` | Shieldy's solution interview is started / reaches a recommendation | `package`, `points` (complete only) |
+| `view_solutions` | "Conocé nuestros sistemas" button in the hero | `cta_location` (`hero`) |
+| `pricing_plan_clicked` | A plan's or package's WhatsApp button (sent together with that click's `generate_lead`) | `plan` (`basico` / `pro` / `premium`, or `esencial` / `crecimiento` / `profesional` / `corporativo`), `method` |
+| `view_pricing` | "Ver precios" link under the diagnosis form or in the mobile sticky bar | `cta_location` (`diagnostico`, `sticky_bar`) |
 | `faq_open` | A FAQ question is expanded | `faq_question` |
 | `save_contact` | "Guardar contacto" on `card.html` | `cta_location` |
 | `roi_calculator` | First time a visitor releases a revenue-calculator slider (once per page view) | `daily_customers`, `avg_ticket` |
 | `ba_toggle` | The "Sin / Con BizMapShield" switch is flipped | `state` (`on` / `off`) |
 | `qr_demo_open` | "Toca aquí / O ábrelo aquí" link under the hero QR demo | `cta_location` (`hero_qr`) |
 
-No event ever contains the visitor's name, business, phone or message. Shieldy events only carry the `source` / `status` / `reason` values above.
+No event ever contains the visitor's name, business, phone or message. Shieldy events only carry the values above.
 
 `generate_lead` keeps its name (rather than being renamed to `whatsapp_clicked`) so the GA4 key-event setup and history stay intact. For true lead counts use `shieldy_lead_saved` plus WhatsApp conversations actually received; consider marking `shieldy_lead_saved` as a key event too.
 
@@ -38,7 +40,7 @@ GA4 currently loads for every visitor; the privacy policy (`legal.html#privacida
 
 ## Campaign attribution (UTM)
 
-When a visitor lands with `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `gclid` or `fbclid` in the URL, `analytics.js` saves them in `sessionStorage` for the rest of the visit. Every WhatsApp link that has a prefilled message (including the hero diagnosis form) then gets a short tag appended, e.g. `… [ref: instagram/social/octubre]`, so you can see in WhatsApp which campaign a chat came from. GA4 attributes the session to the campaign itself, so nothing extra is needed there.
+When a visitor lands with `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `gclid` or `fbclid` in the URL, `analytics.js` saves them in `sessionStorage` for the rest of the visit. Every WhatsApp link that has a prefilled message (including the diagnosis form) then gets a short tag appended, e.g. `… [ref: instagram/social/octubre]`, so you can see in WhatsApp which campaign a chat came from. GA4 attributes the session to the campaign itself, so nothing extra is needed there.
 
 Always tag the links you share, e.g. `https://bizmapshield.vercel.app/?utm_source=instagram&utm_medium=social&utm_campaign=octubre`.
 

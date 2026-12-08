@@ -1,11 +1,15 @@
 // Vercel serverless bridge: keeps the CRM bearer secret off the public website.
 const CRM_URL = "https://auralink-leads.vercel.app/api/integrations/shieldy";
 const MAX_BODY_BYTES = 4096;
-const allowedOrigin = "https://bizmapshield.vercel.app";
+// Canonical domain first; the old Vercel host still serves /api/ (see vercel.json)
+const allowedOrigins = ["https://bizmapshieldcr.com", "https://bizmapshield.vercel.app"];
+const previewOrigin = /^https:\/\/bizmapshield-[a-z0-9-]+\.vercel\.app$/;
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
-  res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
+  const origin = req.headers.origin;
+  const originAllowed = allowedOrigins.includes(origin) || previewOrigin.test(origin || "");
+  res.setHeader("Access-Control-Allow-Origin", originAllowed ? origin : allowedOrigins[0]);
   res.setHeader("Vary", "Origin");
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -13,8 +17,7 @@ export default async function handler(req, res) {
   }
   const secret = process.env.SHIELDY_INGEST_SECRET;
   if (!secret) return res.status(503).json({ error: "CRM connection not configured" });
-  const origin = req.headers.origin;
-  if (origin && origin !== allowedOrigin && !/^https:\/\/bizmapshield-[a-z0-9-]+\.vercel\.app$/.test(origin)) {
+  if (origin && !originAllowed) {
     return res.status(403).json({ error: "Origin not allowed" });
   }
   const input = req.body;
