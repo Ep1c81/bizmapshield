@@ -56,10 +56,10 @@ h1 span { color: var(--gold-bright); }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .hero-note { font-size: 14px; color: #b8c4d3; margin-top: 12px; }
 
-/* 3-second answer strip: what / why / next */
+/* Three-card strip under the page header */
 .answer { display: grid; gap: 12px; margin-top: -24px; position: relative; }
 .answer > div { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-md); }
-.answer b { display: block; font: 800 13px var(--font-display); letter-spacing: .8px; text-transform: uppercase; color: var(--red-dark); margin-bottom: 4px; }
+.answer h2 { display: block; font: 800 13px var(--font-display); letter-spacing: .8px; text-transform: uppercase; color: var(--red-dark); margin-bottom: 4px; }
 .answer p { font-size: 15px; color: var(--ink-2); }
 .answer a { color: var(--navy); font-weight: 700; }
 @media (min-width: 760px) { .answer { grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: -32px; } }
