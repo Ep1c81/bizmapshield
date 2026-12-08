@@ -6,7 +6,7 @@
   const WA = '50663889598';
   const root = document.createElement('div');
   root.id = 'shieldy-root';
-  root.innerHTML = `<aside id="shieldy-panel" role="dialog" aria-label="Asistente Shieldy" hidden><div id="shieldy-head"><span class="robot" aria-hidden="true">🤖</span><div><strong>Shieldy 🛡️</strong><small>Asistente de BizMapShield</small></div><button id="shieldy-close" aria-label="Cerrar conversación" type="button">×</button></div><div id="shieldy-messages" role="log" aria-live="polite"></div><div id="shieldy-actions"></div><form id="shieldy-form" hidden><label for="sh-name">Tu nombre</label><input id="sh-name" name="nombre" required maxlength="80" autocomplete="name"><label for="sh-business">Nombre del negocio</label><input id="sh-business" name="negocio" required maxlength="100"><label for="sh-zone">Zona del negocio</label><input id="sh-zone" name="zona" required maxlength="80" placeholder="Ej. Santa Ana"><label for="sh-type">Tipo de negocio</label><select id="sh-type" name="tipo" required><option value="">Seleccioná una opción</option><option>Barbería o salón</option><option>Restaurante o cafetería</option><option>Clínica</option><option>Tienda</option><option>Servicios</option><option>Otro</option></select><label for="sh-plan">Plan de interés</label><select id="sh-plan" name="plan"><option>No estoy seguro</option><option>Básico</option><option>Pro</option><option>Premium</option></select><label for="sh-phone">WhatsApp del negocio</label><input id="sh-phone" name="telefono" type="tel" required maxlength="30" autocomplete="tel" placeholder="Ej. 8888-8888" pattern="[0-9 +\\(\\)\\-]{8,30}"><label for="sh-consent"><input id="sh-consent" type="checkbox" name="consentimiento" required> Autorizo a BizMapShield a guardar estos datos y contactarme sobre la prueba gratis solicitada.</label><label for="sh-wa-consent"><input id="sh-wa-consent" type="checkbox" name="consentimiento_whatsapp" required> Autorizo a BizMapShield a contactarme por WhatsApp sobre mi prueba gratis de 14 días, con información y ofertas de sus servicios. Puedo darme de baja en cualquier momento respondiendo SALIR.</label><input name="website_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" aria-label="Dejar vacío"><small class="sh-terms"><strong>Prueba del plan Pro con tarjetas NFC/QR prestadas.</strong> Tarjeta no devuelta o dañada: US$60 c/u. <a href="/legal.html#prueba-gratis" target="_blank" rel="noopener">Ver condiciones</a></small><small>Al continuar intentaremos registrar tu solicitud en nuestro CRM y abriremos WhatsApp con el mensaje preparado. Revisá el mensaje y tocá Enviar. Si el registro falla, todavía podés escribirnos por WhatsApp.</small><button type="submit">Activar prueba gratis y abrir WhatsApp ↗</button></form><form id="shieldy-quote" hidden><label for="sq-name">Tu nombre</label><input id="sq-name" name="nombre" required maxlength="80" autocomplete="name"><label for="sq-business">Nombre del negocio</label><input id="sq-business" name="negocio" required maxlength="100" autocomplete="organization"><label for="sq-zone">Zona del negocio</label><input id="sq-zone" name="zona" required maxlength="80" placeholder="Ej. Santa Ana"><label for="sq-phone">WhatsApp o teléfono</label><input id="sq-phone" name="telefono" type="tel" required maxlength="30" autocomplete="tel" placeholder="Ej. 8888-8888" pattern="[0-9 +\\(\\)\\-]{8,30}"><label for="sq-consent"><input id="sq-consent" type="checkbox" name="consentimiento" required> Autorizo a BizMapShield a guardar estos datos y contactarme únicamente sobre esta cotización.</label><input name="website_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" aria-label="Dejar vacío"><small>No te vamos a enviar promociones por dejar estos datos. <a href="/legal.html#privacidad" target="_blank" rel="noopener">Política de Privacidad</a></small><button type="submit">Guardar mis datos para la cotización</button></form></aside><button id="shieldy-open" type="button" aria-label="Abrir asistente Shieldy" aria-expanded="false" aria-controls="shieldy-panel">🤖</button>`;
+  root.innerHTML = `<aside id="shieldy-panel" role="dialog" aria-label="Asistente Shieldy" hidden><div id="shieldy-head"><span class="robot" aria-hidden="true">🤖</span><div><strong>Shieldy 🛡️</strong><small>Asistente de BizMapShield</small></div><button id="shieldy-close" aria-label="Cerrar conversación" type="button">×</button></div><div id="shieldy-messages" role="log" aria-live="polite"></div><div id="shieldy-actions"></div><form id="shieldy-form" hidden><label for="sh-name">Tu nombre</label><input id="sh-name" name="nombre" required maxlength="80" autocomplete="name"><label for="sh-business">Nombre del negocio</label><input id="sh-business" name="negocio" required maxlength="100"><label for="sh-zone">Zona del negocio</label><input id="sh-zone" name="zona" required maxlength="80" placeholder="Ej. Santa Ana"><label for="sh-type">Tipo de negocio</label><select id="sh-type" name="tipo" required><option value="">Seleccioná una opción</option><option>Barbería o salón</option><option>Restaurante o cafetería</option><option>Clínica</option><option>Tienda</option><option>Servicios</option><option>Otro</option></select><label for="sh-plan">Solución de interés</label><select id="sh-plan" name="plan"><option>No estoy seguro</option><option>BizMapShield Esencial</option><option>BizMapShield Crecimiento</option><option>BizMapShield Profesional</option><option>BizMapShield Corporativo</option></select><label for="sh-phone">WhatsApp del negocio</label><input id="sh-phone" name="telefono" type="tel" required maxlength="30" autocomplete="tel" placeholder="Ej. 8888-8888" pattern="[0-9 +\\(\\)\\-]{8,30}"><label for="sh-consent"><input id="sh-consent" type="checkbox" name="consentimiento" required> Autorizo a BizMapShield a guardar estos datos y contactarme sobre la prueba gratis solicitada.</label><label for="sh-wa-consent"><input id="sh-wa-consent" type="checkbox" name="consentimiento_whatsapp" required> Autorizo a BizMapShield a contactarme por WhatsApp sobre mi prueba gratis de 14 días, con información y ofertas de sus servicios. Puedo darme de baja en cualquier momento respondiendo SALIR.</label><input name="website_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" aria-label="Dejar vacío"><small class="sh-terms"><strong>Prueba del plan Pro con tarjetas NFC/QR prestadas.</strong> Tarjeta no devuelta o dañada: US$60 c/u. <a href="/legal.html#prueba-gratis" target="_blank" rel="noopener">Ver condiciones</a></small><small>Al continuar intentaremos registrar tu solicitud en nuestro CRM y abriremos WhatsApp con el mensaje preparado. Revisá el mensaje y tocá Enviar. Si el registro falla, todavía podés escribirnos por WhatsApp.</small><button type="submit">Activar prueba gratis y abrir WhatsApp ↗</button></form><form id="shieldy-quote" hidden><label for="sq-name">Tu nombre</label><input id="sq-name" name="nombre" required maxlength="80" autocomplete="name"><label for="sq-business">Nombre del negocio</label><input id="sq-business" name="negocio" required maxlength="100" autocomplete="organization"><label for="sq-zone">Zona del negocio</label><input id="sq-zone" name="zona" required maxlength="80" placeholder="Ej. Santa Ana"><label for="sq-phone">WhatsApp o teléfono</label><input id="sq-phone" name="telefono" type="tel" required maxlength="30" autocomplete="tel" placeholder="Ej. 8888-8888" pattern="[0-9 +\\(\\)\\-]{8,30}"><label for="sq-consent"><input id="sq-consent" type="checkbox" name="consentimiento" required> Autorizo a BizMapShield a guardar estos datos y contactarme únicamente sobre esta cotización.</label><input name="website_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" aria-label="Dejar vacío"><small>No te vamos a enviar promociones por dejar estos datos. <a href="/legal.html#privacidad" target="_blank" rel="noopener">Política de Privacidad</a></small><button type="submit">Guardar mis datos para la cotización</button></form></aside><button id="shieldy-open" type="button" aria-label="Abrir asistente Shieldy" aria-expanded="false" aria-controls="shieldy-panel">🤖</button>`;
   document.body.appendChild(root);
   const panel = root.querySelector('#shieldy-panel'),
     open = root.querySelector('#shieldy-open'),
@@ -43,6 +43,7 @@
       ...(SOL ? [['Diseñar mi solución', design, true]] : []),
       ['¿Cómo funciona?', () => answer('funciona')],
       ['Ver precios', () => answer('precios')],
+      ['¿Qué garantía tengo?', () => answer('garantia')],
       ['¿Necesito instalar una app?', () => answer('app')],
       ['¿Las reseñas son auténticas?', () => answer('reseñas')],
       ['Activar prueba gratis de 14 días', lead, true],
@@ -53,14 +54,16 @@
     funciona:
       'Analizamos por dónde pasan tus clientes y diseñamos una combinación de tarjetas NFC, stands y stickers QR para tu negocio. Tus clientes tocan o escanean y llegan a la página oficial de reseñas de tu negocio en Google. Cada persona decide libremente si deja una opinión y qué calificación dar.',
     precios:
-      'Los sistemas a la medida (tarjetas, stands y stickers) se cotizan según tu configuración. También tenemos planes con precio fijo. Básico: ₡19.900 pago único. Pro: ₡19.900 inicial + ₡9.900 al mes. Premium: ₡39.900 inicial + ₡39.900 al mes. Podés probar el plan Pro gratis por 14 días con tarjetas NFC/QR. Te ayudamos a elegir según las necesidades de tu negocio.',
+      'BizMapShield Esencial empieza desde ₡19,900. El precio final depende de los dispositivos que elijás y de la implementación. Crecimiento y Profesional se cotizan según tu caso, y para varias sucursales preparamos una propuesta corporativa.',
+    garantia:
+      'Garantizamos la correcta configuración y funcionamiento de tu sistema de captación de reseñas NFC y QR. Si se presenta algún inconveniente técnico atribuible a nuestra implementación durante los primeros 30 días, lo solucionamos sin costo adicional. No garantizamos una cantidad de reseñas, ventas ni posiciones en Google Maps.',
     app: 'No necesitás instalar ninguna aplicación. El cliente puede acercar su teléfono al NFC o escanear el código QR.',
     reseñas:
       'Sí. Solo invitamos a clientes reales a compartir opiniones voluntarias. No compramos reseñas ni garantizamos cinco estrellas o posiciones en Google Maps.',
   };
   function answer(k) {
     say(answers[k]);
-    say('Si querés, te ayudo a diseñar tu solución o podés probar el plan Pro gratis por 14 días, sin compromiso. 😊');
+    say('Si querés, te ayudo a diseñar tu solución o podés probar gratis por 14 días, sin compromiso. 😊');
     choices([
       ...(SOL ? [['Diseñar mi solución', design, true]] : []),
       ['Activar prueba gratis de 14 días', lead, true],
@@ -203,7 +206,7 @@
     interview = {};
     track('shieldy_design_start', {});
     const types = Object.fromEntries(Object.entries(SOL.config.industries).map(([id, i]) => [id, i.label]));
-    pick('¡Diseñemos tu solución! Son 5 preguntas rápidas. ¿Qué tipo de negocio tenés?', types, (id) => {
+    pick('¡Diseñemos tu solución! Son unas preguntas rápidas. ¿Qué tipo de negocio tenés?', types, (id) => {
       interview.industry = id;
       askLocations();
     });
@@ -219,11 +222,19 @@
       e.preventDefault();
       interview.locations = SOL.clamp('locations', f.firstChild.value);
       say(String(interview.locations), 'user');
-      askAreas();
+      if (interview.locations > 1) askSame();
+      else askAreas();
     });
     actions.appendChild(f);
     showLast();
     f.firstChild.focus();
+  }
+  function askSame() {
+    pick('¿Todas las sucursales usarían la misma configuración?', { same: 'Sí, la misma', varies: 'No, son diferentes' }, (id) => {
+      interview.varies = id === 'varies';
+      if (interview.varies) say('Perfecto. Contame de una sucursal típica como referencia, y las demás las definimos con vos en una asesoría.');
+      askAreas();
+    });
   }
   function askAreas() {
     pickMany('¿En qué áreas interactuás con tus clientes? Podés marcar varias.', AREAS, 'No estoy seguro', (ids) => {
@@ -249,7 +260,8 @@
       'Te recomiendo ' + pkg + ':\n' + SOL.listDevices(r.per) + (r.locations > 1 ? ' por sucursal' : '') +
         '.\n\nTotal: ' + r.points + (r.points === 1 ? ' punto' : ' puntos') + ' de captación' +
         (r.locations > 1 ? ' en ' + r.locations + ' sucursales' : '') +
-        '.\n\nEs una propuesta inicial: la ajustamos con vos antes de cotizar. Todos tus clientes llegan a la misma página de reseñas y cada quien decide si opina.',
+        (r.varies ? '.\n\nSon cantidades de referencia: definimos cada sucursal con vos en una asesoría.' : '.\n\nEs una propuesta inicial: la ajustamos con vos antes de cotizar.') +
+        ' Todos tus clientes llegan a la misma página de reseñas y cada quien decide si opina.',
     );
     resultActions();
   }
@@ -283,7 +295,7 @@
   }
   function adjust() {
     const r = interview.result;
-    document.dispatchEvent(new CustomEvent('bms:solucion', { detail: { industry: r.industry, locations: r.locations, ...r.per } }));
+    document.dispatchEvent(new CustomEvent('bms:solucion', { detail: { industry: r.industry, locations: r.locations, varies: r.varies, ...r.per } }));
     const section = document.getElementById('disena-tu-solucion');
     resultActions();
     toggle(false);

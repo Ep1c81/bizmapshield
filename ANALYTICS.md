@@ -6,7 +6,7 @@ Property: `G-H999LY10ZN`. All tracking lives in [`assets/analytics.js`](assets/a
 
 | Event | When | Key params |
 |---|---|---|
-| `generate_lead` | Any click on a WhatsApp (`wa.me`), `tel:` or `mailto:` link, anywhere on any page (including Shieldy's WhatsApp buttons), plus the diagnosis form submit (final CTA section). **This is the `whatsapp_clicked` event** when `method = whatsapp`: it means WhatsApp was opened, not that a message was sent | `method` (`whatsapp` / `phone` / `email`), `cta_location` (`hero`, `package_esencial` / `package_crecimiento` / `package_profesional` / `package_corporativo`, `solution_builder`, `corporativo`, `shieldy_design`, `diagnostico`, `navbar`, `roi_calculator`, `pricing_basico` / `pricing_pro` / `pricing_premium`, `faq`, `final_cta`, `sticky_bar`, `floating`, `footer`, `shieldy`, `card`…), `link_text` |
+| `generate_lead` | Any click on a WhatsApp (`wa.me`), `tel:` or `mailto:` link, anywhere on any page (including Shieldy's WhatsApp buttons), plus the diagnosis form submit (final CTA section). **This is the `whatsapp_clicked` event** when `method = whatsapp`: it means WhatsApp was opened, not that a message was sent | `method` (`whatsapp` / `phone` / `email`), `cta_location` (`hero`, `package_esencial` / `package_crecimiento` / `package_profesional` / `package_corporativo`, `solution_builder`, `corporativo`, `shieldy_design`, `diagnostico`, `navbar`, `roi_calculator`, `faq`, `final_cta`, `sticky_bar`, `floating`, `footer`, `shieldy`, `card`…), `link_text` |
 | `diagnosis_started` | First focus on the diagnosis field | `source` (`final_cta`; `hero` before December 2026) |
 | `diagnosis_submitted` | Diagnosis form submitted (opens WhatsApp) | `source`, `form_filled` (`yes` / `no`) |
 | `shieldy_lead_saved` | `/api/shieldy-lead` accepted a lead from Shieldy's quote form | `source` (`design`) |
@@ -14,7 +14,7 @@ Property: `G-H999LY10ZN`. All tracking lives in [`assets/analytics.js`](assets/a
 | `solution_builder_start` | First interaction with the "Diseñá tu sistema" builder (once per page view) | `business_type` |
 | `shieldy_design_start` / `shieldy_design_complete` | Shieldy's solution interview is started / reaches a recommendation | `package`, `points` (complete only) |
 | `view_solutions` | "Conocé nuestros sistemas" button in the hero | `cta_location` (`hero`) |
-| `pricing_plan_clicked` | A plan's or package's WhatsApp button (sent together with that click's `generate_lead`) | `plan` (`basico` / `pro` / `premium`, or `esencial` / `crecimiento` / `profesional` / `corporativo`), `method` |
+| `pricing_plan_clicked` | A plan's or package's WhatsApp button (sent together with that click's `generate_lead`) | `plan` (`esencial` / `crecimiento` / `profesional` / `corporativo`; `basico` / `pro` / `premium` before December 2026), `method` |
 | `view_pricing` | "Ver precios" link under the diagnosis form or in the mobile sticky bar | `cta_location` (`diagnostico`, `sticky_bar`) |
 | `faq_open` | A FAQ question is expanded | `faq_question` |
 | `save_contact` | "Guardar contacto" on `card.html` | `cta_location` |

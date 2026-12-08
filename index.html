@@ -72,7 +72,7 @@
         "addressCountry": "CR"
       },
       "areaServed": "Gran Área Metropolitana, Costa Rica",
-      "priceRange": "₡19,900 – ₡39,900",
+      "priceRange": "Desde ₡19,900",
       "currenciesAccepted": "CRC",
       "paymentAccepted": "SINPE Móvil, Transferencia bancaria, Efectivo",
       "contactPoint": {
@@ -105,7 +105,7 @@
           "unitCode": "DAY"
         },
         "availability": "https://schema.org/InStock",
-        "url": "https://bizmapshieldcr.com/#pricing",
+        "url": "https://bizmapshieldcr.com/#prueba-gratis",
         "seller": { "@id": "https://bizmapshieldcr.com/#business" }
       }
     },
@@ -485,8 +485,6 @@
   .calc-bar i { display: block; height: 100%; width: 0; border-radius: 6px; background: linear-gradient(90deg, #b91c1c, #f87171); transition: width 0.6s var(--ease); }
   .calc-stat.gain .calc-bar i { background: linear-gradient(90deg, #15803d, var(--green)); box-shadow: 0 0 12px rgba(37,211,102,0.6); }
   .calc-note { display: block; font-size: 13px; color: rgba(255,255,255,0.62); margin-top: 8px; }
-  .calc-payback { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.55; }
-  .calc-payback b { color: var(--gold); font-variant-numeric: tabular-nums; }
   .calc-cta { width: 100%; margin-top: 4px; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
@@ -534,6 +532,9 @@
   .pkg-who { margin: 2px 0 18px; font-size: 14px; color: var(--ink-2); }
   .pkg-card .price-features { margin-bottom: 20px; }
   .pkg-price { margin-bottom: 12px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 700; color: var(--ink-2); }
+  .pkg-card .price-cta { padding: 15px 10px; text-align: center; line-height: 1.3; }
+  @media (max-width: 360px) { .sb-row .dev-ico { display: none; } }
+  .pkg-price.has-price { font-family: var(--font-display); font-size: 21px; font-weight: 800; line-height: 1.5; color: var(--navy); }
   .pkg-note { max-width: 720px; margin: 22px auto 0; text-align: center; font-size: 13px; color: var(--ink-2); }
 
   .builder .calc-inputs { gap: 18px; min-width: 0; }
@@ -557,9 +558,20 @@
   .sb-points { font-family: var(--font-display); font-size: clamp(46px, 9vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--gold); font-variant-numeric: tabular-nums; }
   .sb-points-label { min-width: 0; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,0.75); }
   .sb-points-label b { display: block; font-size: 16px; color: var(--white); }
-  .sb-summary > div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 2px; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 15px; }
-  .sb-summary dt { color: rgba(255,255,255,0.78); }
-  .sb-summary dd { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .sb-summary { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .sb-summary th, .sb-summary td { padding: 9px 2px; border-bottom: 1px solid rgba(255,255,255,0.12); text-align: right; }
+  .sb-summary th:first-child { text-align: left; }
+  .sb-summary th { font-weight: 400; color: rgba(255,255,255,0.78); }
+  .sb-summary thead th { font-size: 13px; }
+  .sb-summary td { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sb-summary td:last-child { font-weight: 800; color: var(--gold); }
+  .sb-locs { font-size: 15px; color: rgba(255,255,255,0.78); }
+  .sb-locs b { color: var(--white); }
+  .sb-varies-note { padding: 10px 14px; border-radius: 12px; background: rgba(251,191,36,0.12); font-size: 14px; line-height: 1.5; }
+  .sb-varies { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.45; color: var(--ink); cursor: pointer; }
+  .sb-varies[hidden] { display: none; }
+  .sb-varies input { width: 22px; height: 22px; flex-shrink: 0; accent-color: var(--navy); }
+  .sb-varies input:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
   .sb-pkg span { display: block; font-size: 13px; color: rgba(255,255,255,0.75); }
   .sb-pkg b { font-family: var(--font-display); font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; }
   .calc-cta[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; box-shadow: none; transform: none; }
@@ -633,26 +645,10 @@
 
   /* ---------- Pricing ---------- */
   .pricing { background: var(--white); }
-  .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 1100px; margin: 0 auto; align-items: stretch; }
-  @media (min-width: 900px) { .pricing-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: center; } }
   .price-card { position: relative; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 32px 26px; box-shadow: var(--shadow-md); display: flex; flex-direction: column; transition: opacity 0.9s var(--ease), transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
-  .price-card.featured { background: linear-gradient(165deg, var(--navy), var(--navy-light)); color: var(--white); border: 1px solid rgba(216,31,38,0.6); box-shadow: 0 0 0 1px rgba(216,31,38,0.25), 0 40px 80px -24px rgba(13,27,42,0.55); }
-  @media (min-width: 900px) { .price-card.featured { padding: 44px 30px; } }
-  .featured-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--navy); font-size: 12px; font-weight: 800; letter-spacing: 1px; padding: 7px 14px; border-radius: 50px; white-space: nowrap; box-shadow: 0 8px 18px -6px rgba(251,191,36,0.7); }
-  .price-tier { font-size: 12px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--red); }
-  .featured .price-tier { color: var(--gold); }
-  .price-name { font-family: var(--font-display); font-size: 21px; font-weight: 800; margin: 6px 0 16px; letter-spacing: -0.01em; }
-  .price-amount { font-family: var(--font-display); font-size: 46px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .price-amount .currency { font-size: 0.55em; vertical-align: top; margin-right: 2px; position: relative; top: 4px; }
-  /* One-time + monthly price (Pro): smaller so both parts fit on one line */
-  .price-amount.price-amount--split { font-size: 36px; }
-  .price-monthly { font-size: 16px; font-weight: 700; letter-spacing: 0; color: var(--gold); }
-  .price-sub { font-size: 13px; color: var(--ink-3); margin: 10px 0 22px; }
-  .featured .price-sub { color: rgba(255,255,255,0.7); }
   .price-features { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 26px; flex: 1; }
   .price-features li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; }
   .price-features .check { width: 20px; height: 20px; border-radius: 50%; background: rgba(37,211,102,0.14); color: #15803d; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; margin-top: 1px; }
-  .featured .price-features .check { background: rgba(37,211,102,0.2); color: var(--green); }
   .price-cta { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 20px; border-radius: 14px; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform 0.25s var(--ease), box-shadow 0.25s, background 0.2s, color 0.2s; }
   .price-cta.primary { background: var(--green); color: var(--navy); box-shadow: 0 12px 28px -8px rgba(37,211,102,0.6); }
   .price-cta.primary:hover, .price-cta.primary:focus-visible { transform: translateY(-2px); }
@@ -671,7 +667,6 @@
   .trial-text a:focus-visible, .trial-fine a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; border-radius: 4px; }
   .trial-banner .price-cta { flex-shrink: 0; width: 100%; }
   @media (min-width: 720px) { .trial-banner .price-cta { width: auto; } }
-  .iva-note { text-align: center; margin-top: 32px; font-size: 13px; font-weight: 700; color: var(--ink-3); letter-spacing: 0.3px; }
   .payment-methods { position: relative; isolation: isolate; overflow: hidden; max-width: 900px; margin: 40px auto 0; padding: 30px 22px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); text-align: center; }
   @media (min-width: 720px) { .payment-methods { padding: 34px 32px; } }
   /* Green top accent line + corner glow */
@@ -690,8 +685,11 @@
   .guarantee { padding-top: 0; background: var(--white); }
   .guarantee-box { max-width: 860px; margin: 0 auto; text-align: center; padding: 40px 26px; border-radius: var(--radius-lg); background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1px solid rgba(251,191,36,0.5); box-shadow: var(--shadow-md); }
   .guarantee-icon { font-size: 44px; display: block; margin-bottom: 10px; }
-  .guarantee-box h3 { font-size: clamp(22px, 3.5vw, 28px); font-weight: 800; color: var(--navy); margin-bottom: 12px; letter-spacing: -0.02em; }
+  .guarantee-box h2 { font-size: clamp(22px, 3.5vw, 28px); font-weight: 800; color: var(--navy); margin-bottom: 12px; letter-spacing: -0.02em; }
   .guarantee-box p { color: var(--ink-2); font-size: 16px; line-height: 1.7; }
+
+  .guarantee-box .guarantee-fine { margin-top: 12px; font-size: 14px; }
+  .guarantee-fine a { color: var(--navy); font-weight: 700; }
 
   /* ---------- FAQ ---------- */
   .faq { background: var(--surface-2); }
@@ -735,7 +733,7 @@
   @media (min-width: 820px) { .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; text-align: left; } }
   @media (min-width: 1080px) { .footer-grid { grid-template-columns: repeat(4, 1fr); } }
   .cases-all { text-align: center; margin-top: 8px; }
-  .footer-col h4 { font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .footer-col h2 { font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
   .footer-col p { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.7; margin-bottom: 6px; }
   .footer-col a { color: rgba(255,255,255,0.85); text-decoration: none; transition: color 0.3s ease; }
   .footer-col a:hover, .footer-col a:focus-visible { color: var(--gold); }
@@ -813,7 +811,7 @@
      animation lets go of transform once it ends and hover/tilt keep working. */
   .js .reveal-3d:not(.visible) { opacity: 0; transform: perspective(1000px) translate3d(0, 56px, -60px) rotateX(12deg); }
   .js .reveal-3d.visible { animation: rise3d 1.1s var(--ease) var(--d, 0s) backwards; }
-  .js .reveal-3d.visible :is(.benefit-icon, .testimonial-stars, .price-amount, .step-num) { animation: layerUp 0.8s var(--ease) calc(var(--d, 0s) + 0.2s) backwards; }
+  .js .reveal-3d.visible :is(.benefit-icon, .testimonial-stars, .step-num) { animation: layerUp 0.8s var(--ease) calc(var(--d, 0s) + 0.2s) backwards; }
   @keyframes rise3d {
     from { opacity: 0; transform: perspective(1000px) translate3d(0, 56px, -60px) rotateX(12deg); }
     to { opacity: 1; transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0); }
@@ -823,23 +821,21 @@
   /* ---------- Cursor tilt (mouse/trackpad only; JS sets --rx/--ry/--gx/--gy and .is-tilting) ---------- */
   .hero-photo.tilt { transition: transform 0.5s var(--ease); }
   .how-photo.tilt { transition: clip-path 1.2s var(--ease), opacity 0.8s ease, transform 0.5s var(--ease); }
-  .price-card.tilt { --lift: -4px; }
   .tilt.is-tilting { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px)); transition: transform 0.12s linear, box-shadow 0.35s var(--ease); box-shadow: var(--shadow-lg); }
   .tilt::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,0.32), transparent 45%); opacity: 0; transition: opacity 0.35s ease; }
   .tilt.is-tilting::before { opacity: 1; }
-  .price-card.featured.tilt::before { background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,0.14), transparent 45%); }
 
   @media (prefers-reduced-motion: reduce) {
     .orb { animation: none !important; }
     .js .reveal-3d:not(.visible) { transform: none; }
-    .js .reveal-3d.visible, .js .reveal-3d.visible :is(.benefit-icon, .testimonial-stars, .price-amount, .step-num) { animation: none; }
+    .js .reveal-3d.visible, .js .reveal-3d.visible :is(.benefit-icon, .testimonial-stars, .step-num) { animation: none; }
     .tilt.is-tilting { transform: none; }
   }
 
   /* Keyboard focus ring (WCAG 2.4.7): navy on light surfaces, gold on dark ones */
   a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
   .topbar :focus-visible, .stats :focus-visible, .final-cta :focus-visible, .footer :focus-visible,
-  .ba-card.after :focus-visible, .price-card.featured :focus-visible, .calc-results :focus-visible { outline-color: var(--gold); }
+  .ba-card.after :focus-visible, .calc-results :focus-visible { outline-color: var(--gold); }
   .skip-link:focus-visible { outline-color: var(--gold); }
   /* Dark hero: gold focus ring on navy, navy ring inside its white cards */
   .hero :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
@@ -856,9 +852,6 @@
     .brand { font-size: 16px; gap: 8px; }
     .brand-shield { width: 24px; height: 28px; }
     .nav-cta { font-size: 12px; padding: 8px 12px; }
-    .price-amount { font-size: 38px; }
-    .price-amount.price-amount--split { font-size: 28px; }
-    .price-monthly { font-size: 14px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -882,9 +875,9 @@
 <a class="skip-link" href="#main">Saltar al contenido</a>
 
 <!-- ============ TOPBAR ============ -->
-<div class="topbar">
-  <span aria-hidden="true">🎁</span> <strong>PRUEBA GRATIS:</strong> 14 días del plan Pro<span class="hide-sm"> con tarjetas NFC/QR</span> · <a href="/?prueba=1#pricing" data-shieldy="trial" data-cta="topbar_trial" data-track="start_trial" aria-controls="shieldy-panel">Empezar</a>
-</div>
+<aside class="topbar" aria-label="Promoción">
+  <span aria-hidden="true">🎁</span> <strong>PRUEBA GRATIS:</strong> 14 días<span class="hide-sm"> con tarjetas NFC/QR</span> · <a href="/?prueba=1#prueba-gratis" data-shieldy="trial" data-cta="topbar_trial" data-track="start_trial" aria-controls="shieldy-panel">Empezar</a>
+</aside>
 
 <!-- ============ NAVBAR ============ -->
 <nav class="navbar" id="navbar" aria-label="Principal">
@@ -896,9 +889,8 @@
     <div class="nav-links">
       <a href="#soluciones">Soluciones</a>
       <a href="#como-funciona">Cómo funciona</a>
-      <a href="#paquetes">Paquetes</a>
+      <a href="#paquetes">Paquetes y precios</a>
       <a href="#casos">Casos</a>
-      <a href="#pricing">Precios</a>
       <a href="#faq">Preguntas</a>
     </div>
     <a href="https://wa.me/50663889598?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20de%20BizMapShield"
@@ -1004,8 +996,8 @@
   <div class="trustbar-inner">
     <div class="trustbar-item"><span class="icon" aria-hidden="true">⭐</span> RESEÑAS AUTÉNTICAS</div>
     <div class="trustbar-item"><span class="icon" aria-hidden="true">🇨🇷</span> HECHO EN COSTA RICA</div>
-    <div class="trustbar-item"><span class="icon" aria-hidden="true">⚡</span> CONFIGURACIÓN EN 1 DÍA</div>
-    <div class="trustbar-item"><span class="icon" aria-hidden="true">🛡️</span> GARANTÍA 30 DÍAS</div>
+    <div class="trustbar-item"><span class="icon" aria-hidden="true">⚡</span> CONFIGURACIÓN INCLUIDA</div>
+    <div class="trustbar-item"><span class="icon" aria-hidden="true">🛡️</span> GARANTÍA TÉCNICA 30 DÍAS</div>
   </div>
 </div>
 
@@ -1170,12 +1162,13 @@
 
 <!-- ============ PACKAGES (prices: see CONFIG in assets/soluciones.js) ============ -->
 <section class="pricing packages has-orbs" id="paquetes">
+  <span id="pricing" aria-hidden="true"></span><!-- "/#pricing" links from the guides and older campaigns land here -->
   <div class="orbs" aria-hidden="true"><span class="orb orb-red"></span><span class="orb orb-gold"></span><span class="orb orb-blue"></span></div>
   <div class="container">
     <div class="section-head reveal">
       <span class="section-label">Paquetes a la medida</span>
       <h2>Un sistema para <span class="red">cada tamaño de negocio</span></h2>
-      <p>Elegí según la cantidad de puntos de captación que necesita tu operación. La combinación de dispositivos la definimos con vos.</p>
+      <p>Combiná tarjetas NFC + QR, stands NFC + QR y stickers QR. Cada solución se personaliza según la distribución de tu local y el recorrido de tus clientes.</p>
     </div>
 
     <div class="pkg-grid">
@@ -1188,7 +1181,7 @@
           <li><span class="check" aria-hidden="true">✓</span> Configuración</li>
           <li><span class="check" aria-hidden="true">✓</span> Soporte</li>
         </ul>
-        <p class="pkg-price" data-pkg-price="esencial">Cotización según tu configuración</p>
+        <p class="pkg-price has-price" data-pkg-price="esencial">Desde ₡19,900</p>
         <a href="https://wa.me/50663889598?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n%20del%20paquete%20BizMapShield%20Esencial%20para%20mi%20negocio."
            target="_blank" rel="noopener" class="price-cta secondary" data-cta="package_esencial" data-plan="esencial" aria-label="Solicitar cotización de BizMapShield Esencial">
           Solicitar cotización
@@ -1233,14 +1226,14 @@
           <li><span class="check" aria-hidden="true">✓</span> Identidad corporativa</li>
           <li><span class="check" aria-hidden="true">✓</span> Despliegue personalizado</li>
         </ul>
-        <p class="pkg-price" data-pkg-price="corporativo">Cotización según tu configuración</p>
-        <a href="https://wa.me/50663889598?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n%20del%20paquete%20BizMapShield%20Corporativo%20para%20mi%20negocio."
-           target="_blank" rel="noopener" class="price-cta secondary" data-cta="package_corporativo" data-plan="corporativo" aria-label="Solicitar cotización de BizMapShield Corporativo">
-          Solicitar cotización
+        <p class="pkg-price" data-pkg-price="corporativo">Propuesta según tus sucursales</p>
+        <a href="https://wa.me/50663889598?text=Hola%2C%20quiero%20una%20propuesta%20corporativa%20de%20BizMapShield%20Corporativo%20para%20mi%20empresa."
+           target="_blank" rel="noopener" class="price-cta secondary" data-cta="package_corporativo" data-plan="corporativo" aria-label="Solicitar propuesta corporativa de BizMapShield Corporativo">
+          Solicitar propuesta corporativa
         </a>
       </div>
     </div>
-    <p class="pkg-note" id="pkg-price-note" hidden></p>
+    <p class="pkg-note" id="pkg-price-note">Precio inicial de BizMapShield Esencial, en colones y con IVA incluido. El precio final depende de los dispositivos que elijás y de la implementación.</p>
   </div>
 </section>
 
@@ -1276,6 +1269,7 @@
               <button type="button" data-step="1" data-field="locations" aria-label="Agregar: Sucursales">+</button>
             </div>
           </div>
+        <label class="sb-varies" id="sb-varies-row" hidden><input type="checkbox" id="sb-varies" /> <span>Mis sucursales necesitan configuraciones diferentes. Quiero definirlas en una asesoría.</span></label>
         <fieldset class="sb-devices">
           <legend>Dispositivos por sucursal</legend>
           <div class="sb-row">
@@ -1315,12 +1309,17 @@
           <span class="sb-points" id="sb-out-points">6</span>
           <span class="sb-points-label"><b id="sb-out-points-label">puntos estratégicos de captación</b><span id="sb-out-math">En 1 sucursal</span></span>
         </div>
-        <dl class="sb-summary">
-          <div><dt>Total de sucursales</dt><dd id="sb-out-locations">1</dd></div>
-          <div><dt>Total de tarjetas</dt><dd id="sb-out-cards">3</dd></div>
-          <div><dt>Total de stands</dt><dd id="sb-out-stands">1</dd></div>
-          <div><dt>Total de stickers</dt><dd id="sb-out-stickers">2</dd></div>
-        </dl>
+        <table class="sb-summary">
+          <caption class="sr-only">Cantidades por sucursal y en total</caption>
+          <thead><tr><th scope="col">Dispositivo</th><th scope="col">Por sucursal</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tarjetas NFC + QR</th><td id="sb-per-cards">3</td><td id="sb-out-cards">3</td></tr>
+            <tr><th scope="row">Stands NFC + QR</th><td id="sb-per-stands">1</td><td id="sb-out-stands">1</td></tr>
+            <tr><th scope="row">Stickers QR</th><td id="sb-per-stickers">2</td><td id="sb-out-stickers">2</td></tr>
+          </tbody>
+        </table>
+        <p class="sb-locs">Total de sucursales: <b id="sb-out-locations">1</b></p>
+        <p class="sb-varies-note" id="sb-varies-note" hidden>Tomamos estas cantidades como referencia y definimos cada sucursal con vos en una asesoría.</p>
         <div class="sb-pkg">
           <span>Solución recomendada</span>
           <b id="sb-out-pkg">BizMapShield Profesional</b>
@@ -1344,6 +1343,7 @@
         <span class="section-label">Reseñas en Google para múltiples sucursales</span>
         <h2>Una solución. <span class="gold">Todas tus sucursales.</span></h2>
         <p>Implementamos sistemas personalizados de captación de reseñas para cadenas comerciales, franquicias y empresas con múltiples ubicaciones, configurando cada punto de contacto para dirigir a los clientes al perfil de Google correspondiente.</p>
+        <p>¿Cada sucursal es distinta? Definimos la configuración de cada una con vos en una asesoría.</p>
         <a class="btn btn-primary" data-cta="corporativo" target="_blank" rel="noopener"
            href="https://wa.me/50663889598?text=Hola%2C%20quiero%20una%20propuesta%20corporativa%20de%20BizMapShield%20para%20una%20empresa%20con%20varias%20sucursales.">
           <span aria-hidden="true">💬</span> Solicitar una propuesta corporativa
@@ -1485,7 +1485,6 @@
           <div class="calc-bar" aria-hidden="true"><i id="calc-gain-bar"></i></div>
           <span class="calc-note">Ingreso adicional bajo los supuestos de arriba</span>
         </div>
-        <p class="calc-payback">Con tu ticket promedio, la mensualidad del plan Pro (₡9,900) equivale a <b id="calc-payback">2 clientes nuevos</b> al mes.</p>
         <p class="sr-only" aria-live="polite" id="calc-status"></p>
         <a class="btn btn-primary calc-cta" id="calc-cta" data-cta="roi_calculator" target="_blank" rel="noopener"
            href="https://wa.me/50663889598?text=Hola%2C%20us%C3%A9%20la%20calculadora%20de%20BizMapShield%20y%20quiero%20recuperar%20esos%20ingresos.">
@@ -1520,9 +1519,9 @@
         <h2>Vos atendés a tus clientes.<br><span class="red">Nosotros cuidamos tu reputación.</span></h2>
         <p>Pensado para barberías, cafeterías, restaurantes, salones, clínicas y tiendas de la Gran Área Metropolitana que quieren que dejar una reseña en Google sea fácil para sus clientes: un solo toque.</p>
         <ul class="owners-list">
-          <li><span class="ico" aria-hidden="true">⚡</span><div><b>Listo en 1 día</b><span>Instalamos y configuramos todo en tu local.</span></div></li>
+          <li><span class="ico" aria-hidden="true">⚡</span><div><b>Implementación a la medida</b><span>Configuramos tus dispositivos y coordinamos la instalación con vos.</span></div></li>
           <li><span class="ico" aria-hidden="true">🤝</span><div><b>Poco trabajo extra para tu equipo</b><span>Los puntos de captación quedan a la vista; tu equipo solo invita al cliente a usarlos.</span></div></li>
-          <li><span class="ico" aria-hidden="true">🛡️</span><div><b>Garantía de 30 días</b><span>Con condiciones claras en nuestra <a href="legal.html#reembolso">Política de Reembolso</a>.</span></div></li>
+          <li><span class="ico" aria-hidden="true">🛡️</span><div><b>Garantía de funcionamiento</b><span>30 días de respaldo técnico, con <a href="legal.html#reembolso">condiciones claras</a>.</span></div></li>
         </ul>
       </div>
     </div>
@@ -1566,9 +1565,9 @@
         <p>Los stands y stickers quedan en su lugar y las tarjetas en manos de tu equipo. Solo hace falta invitar al cliente a usarlos.</p>
       </div>
       <div class="benefit-card glass reveal reveal-3d" style="--d:0.12s">
-        <div class="benefit-icon" aria-hidden="true">📊</div>
-        <h3>Seguimiento de tus reseñas</h3>
-        <p>Con los planes Pro y Premium te enviamos un reporte mensual con las reseñas nuevas de tu perfil.</p>
+        <div class="benefit-icon" aria-hidden="true">🤝</div>
+        <h3>Acompañamiento</h3>
+        <p>Te ayudamos a ubicar cada punto de captación y te damos soporte si algo no funciona como debería.</p>
       </div>
     </div>
   </div>
@@ -1662,14 +1661,14 @@
   </div>
 </section>
 
-<!-- ============ PRICING ============ -->
-<section class="pricing has-orbs" id="pricing">
+<!-- ============ FREE TRIAL + PAYMENT (terms of earlier plans: legal.html#planes-anteriores) ============ -->
+<section class="pricing has-orbs" id="prueba-gratis">
   <div class="orbs" aria-hidden="true"><span class="orb orb-red"></span><span class="orb orb-gold"></span><span class="orb orb-blue"></span></div>
   <div class="container">
     <div class="section-head reveal">
-      <span class="section-label">Planes con precio fijo</span>
-      <h2>Empezá con un punto y <span class="red">sumá seguimiento</span></h2>
-      <p>Planes listos para negocios que arrancan con un stand o quieren monitoreo mensual, sin contrato de permanencia. ¿Necesitás combinar tarjetas, stands y stickers? <a class="inline-link" href="#disena-tu-solucion">Diseñá tu solución</a>.</p>
+      <span class="section-label">Sin compromiso</span>
+      <h2>Probalo antes de <span class="red">decidir</span></h2>
+      <p>Conocé cómo funciona la captación de reseñas con NFC y QR en tu propio negocio, con tarjetas prestadas.</p>
     </div>
 
     <div class="trial-banner reveal">
@@ -1679,76 +1678,12 @@
         <p class="trial-text">Probá el <strong>plan Pro</strong> completo con tarjetas NFC/QR, monitoreo de reseñas y alertas de reseñas negativas. <strong>₡0 durante 14 días.</strong> Si seguís con el Pro (₡19,900 + ₡9,900/mes), elegís quedarte con las tarjetas o recibir tu stand; si no, retiramos las tarjetas. Sin contratos.</p>
         <p class="trial-fine">Tarjeta no devuelta o dañada: US$60 c/u. <a href="legal.html#prueba-gratis">Ver condiciones</a>.</p>
       </div>
-      <a href="/?prueba=1#pricing" class="price-cta primary" data-cta="pricing_trial" data-track="start_trial"
+      <a href="/?prueba=1#prueba-gratis" class="price-cta primary" data-cta="pricing_trial" data-track="start_trial"
          data-shieldy="trial" aria-controls="shieldy-panel">
         Empezar prueba gratis
       </a>
     </div>
 
-    <div class="pricing-grid">
-
-      <!-- BÁSICO -->
-      <div class="price-card glass tilt reveal reveal-3d">
-        <div class="price-tier">Básico</div>
-        <div class="price-name">Tu primer punto de captación</div>
-        <div class="price-amount"><span class="currency">₡</span>19,900</div>
-        <div class="price-sub">Pago único · Instalación incluida</div>
-        <ul class="price-features">
-          <li><span class="check" aria-hidden="true">✓</span> 1 Stand NFC BizMapShield</li>
-          <li><span class="check" aria-hidden="true">✓</span> Código QR de respaldo</li>
-          <li><span class="check" aria-hidden="true">✓</span> Configuración completa</li>
-          <li><span class="check" aria-hidden="true">✓</span> Optimización de tu Google Business</li>
-          <li><span class="check" aria-hidden="true">✓</span> Plantillas de WhatsApp para pedir reseñas</li>
-        </ul>
-        <a href="https://wa.me/50663889598?text=Hola%2C%20quiero%20el%20plan%20B%C3%A1sico%20de%20BizMapShield%20(1%20Stand%20-%20%E2%82%A119%2C900)"
-           target="_blank" rel="noopener" class="price-cta secondary" data-cta="pricing_basico" data-plan="basico">
-          <span aria-hidden="true">💬</span> Pedir el Básico
-        </a>
-      </div>
-
-      <!-- PRO (FEATURED) -->
-      <div class="price-card featured tilt reveal reveal-3d" style="--d:0.08s">
-        <div class="featured-badge"><span aria-hidden="true">⭐</span> MÁS POPULAR</div>
-        <div class="price-tier">Pro</div>
-        <div class="price-name">Captación con seguimiento</div>
-        <div class="price-amount price-amount--split"><span class="currency">₡</span>19,900 <span class="price-monthly">+ ₡9,900/mes</span></div>
-        <div class="price-sub">Stand o tarjetas NFC: pago inicial + ₡9,900 al mes</div>
-        <ul class="price-features">
-          <li><span class="check" aria-hidden="true">✓</span> Todo lo del plan Básico</li>
-          <li><span class="check" aria-hidden="true">✓</span> Monitoreo de tus reseñas nuevas</li>
-          <li><span class="check" aria-hidden="true">✓</span> Reporte mensual en PDF</li>
-          <li><span class="check" aria-hidden="true">✓</span> Alertas por reseñas negativas</li>
-          <li><span class="check" aria-hidden="true">✓</span> Score de reputación actualizado</li>
-          <li><span class="check" aria-hidden="true">✓</span> Soporte prioritario por WhatsApp</li>
-        </ul>
-        <a href="https://wa.me/50663889598?text=Hola%2C%20quiero%20el%20plan%20Pro%20de%20BizMapShield%20(%E2%82%A119%2C900%20inicial%20%2B%20%E2%82%A19%2C900%2Fmes)"
-           target="_blank" rel="noopener" class="price-cta primary" data-cta="pricing_pro" data-plan="pro">
-          <span aria-hidden="true">💬</span> Pedir el Pro
-        </a>
-      </div>
-
-      <!-- PREMIUM -->
-      <div class="price-card glass tilt reveal reveal-3d" style="--d:0.16s">
-        <div class="price-tier">Premium</div>
-        <div class="price-name">Delegación total</div>
-        <div class="price-amount price-amount--split"><span class="currency">₡</span>39,900 <span class="price-monthly">+ ₡39,900/mes</span></div>
-        <div class="price-sub">Pago inicial (stand e instalación) + ₡39,900 al mes de gestión</div>
-        <ul class="price-features">
-          <li><span class="check" aria-hidden="true">✓</span> Todo lo del plan Pro</li>
-          <li><span class="check" aria-hidden="true">✓</span> Respuesta activa a todas las reseñas</li>
-          <li><span class="check" aria-hidden="true">✓</span> Gestión completa de tu reputación</li>
-          <li><span class="check" aria-hidden="true">✓</span> Revisión trimestral con estrategia</li>
-          <li><span class="check" aria-hidden="true">✓</span> Reportes ejecutivos personalizados</li>
-          <li><span class="check" aria-hidden="true">✓</span> Múltiples sucursales (hasta 4)</li>
-        </ul>
-        <a href="https://wa.me/50663889598?text=Hola%2C%20quiero%20el%20plan%20Premium%20de%20BizMapShield%20(%E2%82%A139%2C900%20inicial%20%2B%20%E2%82%A139%2C900%2Fmes)"
-           target="_blank" rel="noopener" class="price-cta secondary" data-cta="pricing_premium" data-plan="premium">
-          <span aria-hidden="true">💬</span> Pedir el Premium
-        </a>
-      </div>
-
-    </div>
-    <p class="iva-note reveal">Todos los precios incluyen IVA. ¿Querés tarjetas NFC para tu equipo? <a href="https://wa.me/50663889598?text=Hola%2C%20quiero%20cotizar%20tarjetas%20NFC%20de%20BizMapShield" target="_blank" rel="noopener" data-cta="pricing_tarjetas">Cotizalas por WhatsApp</a>.</p>
     <div class="payment-methods reveal">
       <h3 class="payment-title"><span aria-hidden="true">💳</span> Métodos de pago aceptados</h3>
       <div class="payment-grid">
@@ -1780,12 +1715,13 @@
 </section>
 
 <!-- ============ GUARANTEE ============ -->
-<section class="guarantee">
+<section class="guarantee" id="garantia">
   <div class="container">
     <div class="guarantee-box reveal">
       <span class="guarantee-icon" aria-hidden="true">🛡️</span>
-      <h3>Garantía de 30 días</h3>
-      <p>Si en los primeros 30 días desde la instalación no conseguís al menos <strong>8 reseñas nuevas y auténticas en Google, de cualquier calificación</strong>, te devolvemos el 100% de lo pagado y te quedás con el stand, según las condiciones de nuestra <a href="legal.html#reembolso">Política de Reembolso</a>.</p>
+      <h2>Garantía de funcionamiento BizMapShield</h2>
+      <p>Garantizamos la correcta configuración y funcionamiento de tu sistema de captación de reseñas NFC y QR. Si se presenta algún inconveniente técnico atribuible a nuestra implementación durante los primeros 30 días, lo solucionamos sin costo adicional.</p>
+      <p class="guarantee-fine">No garantizamos una cantidad de reseñas, ventas ni posiciones en Google Maps. <a href="legal.html#reembolso">Ver condiciones</a>.</p>
     </div>
   </div>
 </section>
@@ -1805,8 +1741,12 @@
         <p>Depende de por dónde pasan tus clientes y de quién los atiende. Un local pequeño puede funcionar bien con uno o dos puntos; un restaurante, un hotel o un rent a car suele tener más momentos de contacto. Con el <a href="#disena-tu-solucion">diseñador de soluciones</a> ves una combinación sugerida y después la ajustamos con vos.</p>
       </details>
       <details class="faq-item">
+        <summary>¿Cuánto cuesta un sistema de captación de reseñas?</summary>
+        <p>BizMapShield Esencial empieza desde ₡19,900. El precio final depende de los dispositivos que elijás y de la implementación, así que los demás paquetes los cotizamos según tu caso.</p>
+      </details>
+      <details class="faq-item">
         <summary>¿Funciona si tengo varias sucursales?</summary>
-        <p>Sí. Configuramos los dispositivos de cada sucursal con su propio Google Place ID, para que cada cliente llegue al perfil de Google del local que visitó y las reseñas no se mezclen.</p>
+        <p>Sí. Configuramos los dispositivos de cada sucursal con su propio Google Place ID, para que cada cliente llegue al perfil de Google del local que visitó y las reseñas no se mezclen. Si cada sucursal necesita una combinación distinta, la definimos con vos en una asesoría.</p>
       </details>
       <details class="faq-item">
         <summary>¿Google puede suspender mi perfil por usar BizMapShield?</summary>
@@ -1814,11 +1754,11 @@
       </details>
       <details class="faq-item">
         <summary>¿Tengo que darles mi contraseña de Google?</summary>
-        <p>Nunca. Tu perfil de Google Business sigue siendo 100% tuyo. Si contratás la optimización, nos das acceso de administrador desde tu propia cuenta y podés quitarlo cuando querás.</p>
+        <p>Nunca. Tu perfil de Google Business sigue siendo 100% tuyo. Si algún servicio requiere entrar a tu perfil, nos das acceso de administrador desde tu propia cuenta y podés quitarlo cuando querás.</p>
       </details>
       <details class="faq-item">
         <summary>¿Y si un cliente deja una reseña negativa?</summary>
-        <p>Google no permite ocultar reseñas, y eso es bueno: un perfil con muchas reseñas reales genera más confianza. Con el plan Pro te avisamos de las reseñas negativas, y con el Premium la respondemos por vos de forma profesional.</p>
+        <p>Google no permite ocultar reseñas, y eso es bueno: un perfil con muchas reseñas reales genera más confianza. Lo mejor es responderla pronto, con respeto y ofreciendo una solución.</p>
       </details>
       <details class="faq-item">
         <summary>¿Garantizan 5 estrellas o el primer lugar en Google Maps?</summary>
@@ -1833,12 +1773,12 @@
         <p>No. Los celulares con NFC solo tocan el stand o la tarjeta. Para los que no tienen NFC, ambos incluyen un código QR que se escanea con la cámara, igual que los stickers.</p>
       </details>
       <details class="faq-item">
-        <summary>¿Cómo funciona la garantía de 30 días?</summary>
-        <p>Si en los primeros 30 días desde la instalación no conseguís al menos 8 reseñas nuevas y auténticas en Google, de cualquier calificación, te devolvemos el 100% de lo pagado y te quedás con el stand, según las condiciones de nuestra <a href="legal.html#reembolso">Política de Reembolso</a>. Cuenta toda reseña nueva y auténtica, sea de 1 o de 5 estrellas.</p>
+        <summary>¿Qué cubre la garantía de funcionamiento?</summary>
+        <p>Garantizamos la correcta configuración y funcionamiento de tu sistema de captación de reseñas NFC y QR. Si se presenta algún inconveniente técnico atribuible a nuestra implementación durante los primeros 30 días, lo solucionamos sin costo adicional. No cubre una cantidad de reseñas, porque eso lo decide cada cliente. Ver <a href="legal.html#reembolso">condiciones</a>.</p>
       </details>
       <details class="faq-item">
         <summary>¿Cuánto tarda y cómo pago?</summary>
-        <p>Un plan de un solo punto lo instalamos y configuramos en 1 día en la Gran Área Metropolitana; para sistemas con más puntos o varias sucursales, coordinamos el plazo con vos. Pagás por SINPE Móvil, transferencia o en efectivo al momento de la instalación.</p>
+        <p>El plazo depende de la cantidad de puntos y sucursales: te lo confirmamos junto con la cotización. Pagás por SINPE Móvil, transferencia o en efectivo al momento de la instalación.</p>
       </details>
     </div>
 
@@ -1872,7 +1812,7 @@
       </div>
       <p class="scan-note">
         <span aria-hidden="true">🔒</span> Gratis y sin compromiso · Te respondemos por WhatsApp ·
-        <a href="#pricing" data-track="view_pricing">Ver precios</a>
+        <a href="#paquetes" data-track="view_pricing">Ver precios</a>
       </p>
     </form>
     <div class="final-ctas reveal" data-cta="final_cta">
@@ -1894,32 +1834,32 @@
 
     <div class="footer-grid">
       <div class="footer-col" data-cta="footer">
-        <h4>Contacto</h4>
+        <h2>Contacto</h2>
         <p><span aria-hidden="true">📍</span> San José, Mata Redonda, Costa Rica</p>
         <p><span aria-hidden="true">📱</span> <a href="https://wa.me/50663889598" target="_blank" rel="noopener">+506 6388 9598</a></p>
         <p><span aria-hidden="true">✉️</span> <a href="mailto:premium@auralinkdigital.com">premium@auralinkdigital.com</a></p>
       </div>
       <div class="footer-col">
-        <h4>Soluciones</h4>
+        <h2>Soluciones</h2>
         <p><a href="#disena-tu-solucion">Diseñá tu solución</a></p>
         <p><a href="#paquetes">Paquetes a la medida</a></p>
         <p><a href="#corporativo">Soluciones para múltiples sucursales</a></p>
         <p><a href="tarjetas-nfc-resenas-google-costa-rica.html">Tarjetas NFC para reseñas de Google</a></p>
-        <p><a href="#pricing">Monitoreo de reseñas</a></p>
+        <p><a href="#prueba-gratis">Prueba gratis de 14 días</a></p>
         <p><a href="casos-de-exito.html">Casos de éxito</a></p>
       </div>
       <div class="footer-col">
-        <h4>Guías</h4>
+        <h2>Guías</h2>
         <p><a href="como-aparecer-en-google-maps.html">Cómo aparecer en Google Maps</a></p>
         <p><a href="posicionamiento-google-maps-pymes.html">Posicionamiento en Google Maps para pymes</a></p>
         <p><a href="como-conseguir-mas-resenas-en-google.html">Cómo conseguir más reseñas en Google</a></p>
         <p><a href="como-conseguir-mas-clientes.html">Cómo conseguir más clientes</a></p>
       </div>
       <div class="footer-col">
-        <h4>Legal</h4>
+        <h2>Legal</h2>
         <p><a href="legal.html#terminos">Términos y Condiciones</a></p>
         <p><a href="legal.html#privacidad">Política de Privacidad</a></p>
-        <p><a href="legal.html#reembolso">Política de Reembolso</a></p>
+        <p><a href="legal.html#reembolso">Garantía y Reembolso</a></p>
       </div>
     </div>
 
@@ -1937,7 +1877,7 @@
 
 <!-- ============ MOBILE STICKY CTA (appears once the hero scrolls away) ============ -->
 <div class="m-cta" id="m-cta" data-cta="sticky_bar" role="region" aria-label="Contacto rápido" aria-hidden="true">
-  <a href="#pricing" class="m-cta-sec" data-track="view_pricing" aria-controls="pricing" tabindex="-1">Ver precios</a>
+  <a href="#paquetes" class="m-cta-sec" data-track="view_pricing" tabindex="-1">Ver precios</a>
   <a href="https://wa.me/50663889598?text=Hola%2C%20quiero%20que%20revisen%20mi%20negocio%20gratis%20en%20Google."
      target="_blank" rel="noopener" class="btn btn-primary m-cta-main" tabindex="-1">
     <span aria-hidden="true">💬</span> Revisá tu negocio gratis
@@ -1945,10 +1885,12 @@
 </div>
 
 <!-- ============ FLOATING WHATSAPP ============ -->
+<aside aria-label="WhatsApp">
 <a href="https://wa.me/50663889598?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20BizMapShield"
    target="_blank" rel="noopener" class="wa-float" aria-label="Escribir por WhatsApp (se abre en una nueva pestaña)" data-cta="floating">
   <span aria-hidden="true">💬</span>
 </a>
+</aside>
 
 <!-- ============ JAVASCRIPT ============ -->
 <script>
@@ -2116,7 +2058,7 @@
   (function () {
     var root = document.getElementById('calc');
     if (!root) return;
-    var DAYS = 26, LOST_RATE = 0.08, GAIN_RATE = 0.12, PRO_MONTHLY = 9900;
+    var DAYS = 26, LOST_RATE = 0.08, GAIN_RATE = 0.12;
     var traffic = document.getElementById('calc-traffic');
     var ticket = document.getElementById('calc-ticket');
     var trafficOut = document.getElementById('calc-traffic-out');
@@ -2125,7 +2067,6 @@
     var gainEl = document.getElementById('calc-gain');
     var lostBar = document.getElementById('calc-lost-bar');
     var gainBar = document.getElementById('calc-gain-bar');
-    var payback = document.getElementById('calc-payback');
     var status = document.getElementById('calc-status');
     var cta = document.getElementById('calc-cta');
     // Bars use a square-root scale against the slider maximums, so small businesses still see movement
@@ -2140,7 +2081,6 @@
     function update() {
       var t = +traffic.value, k = +ticket.value;
       var monthly = t * k * DAYS, lost = monthly * LOST_RATE, gain = monthly * GAIN_RATE;
-      var clients = Math.max(1, Math.ceil(PRO_MONTHLY / k));
       fill(traffic); fill(ticket);
       trafficOut.textContent = fmtNum(t);
       ticketOut.textContent = fmtCRC(k);
@@ -2152,7 +2092,6 @@
         lostBar.style.width = (Math.sqrt(lost / MAX_GAIN) * 100).toFixed(1) + '%';
         gainBar.style.width = (Math.sqrt(gain / MAX_GAIN) * 100).toFixed(1) + '%';
       }
-      payback.textContent = clients + (clients === 1 ? ' cliente nuevo' : ' clientes nuevos');
       cta.href = 'https://wa.me/50663889598?text=' + encodeURIComponent(
         'Hola, usé la calculadora de BizMapShield: ' + fmtNum(t) + ' clientes al día y ticket promedio de ' + fmtCRC(k) +
         '. Me gustaría un diagnóstico gratuito de mi perfil de Google y una cotización.');

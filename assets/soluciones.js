@@ -3,10 +3,10 @@
  * Single source of truth for packages, prices and industry presets. Used by the homepage sections
  * (#paquetes and #disena-tu-solucion) and by Shieldy (shieldy.js). No dependencies, no API calls.
  *
- * HOW TO PUBLISH A PACKAGE PRICE (owner approval required)
- *   In CONFIG.packages set both fields of that package, e.g.
- *     startingPrice: 12345, priceApproved: true
- *   The card then shows "Desde ₡12,345" plus CONFIG.priceNote. Nothing else needs editing.
+ * HOW TO PUBLISH OR CHANGE A PACKAGE PRICE (owner approval required)
+ *   In CONFIG.packages set startingPrice and priceApproved: true. The card then shows "Desde ₡…".
+ *   index.html carries the approved Esencial price as static text too (card, FAQ, structured data), and so
+ *   do shieldy.js and tarjetas-nfc-resenas-google-costa-rica.html: update them if that price changes.
  *   Do NOT store prices that are still pending approval here: this file is public, and anyone can
  *   read it in the browser even while priceApproved is false.
  */
@@ -15,12 +15,10 @@
 
   var CONFIG = {
     whatsapp: '50663889598',
-    priceNote: 'Precio inicial de referencia. No incluye todas las combinaciones de dispositivos: tu cotización depende de la configuración que elijás.',
-    quoteLabel: 'Cotización según tu configuración',
 
     // maxPoints: largest number of collection points (one location) the package is recommended for
     packages: {
-      esencial:    { name: 'BizMapShield Esencial',    maxPoints: 2,        startingPrice: null, priceApproved: false },
+      esencial:    { name: 'BizMapShield Esencial',    maxPoints: 2,        startingPrice: 19900, priceApproved: true },
       crecimiento: { name: 'BizMapShield Crecimiento', maxPoints: 5,        startingPrice: null, priceApproved: false },
       profesional: { name: 'BizMapShield Profesional', maxPoints: 10,       startingPrice: null, priceApproved: false },
       corporativo: { name: 'BizMapShield Corporativo', maxPoints: Infinity, startingPrice: null, priceApproved: false }
@@ -51,6 +49,7 @@
     stands:   ['stand NFC + QR', 'stands NFC + QR'],
     stickers: ['sticker QR', 'stickers QR']
   };
+  var LABELS = { cards: 'Tarjetas NFC + QR', stands: 'Stands NFC + QR', stickers: 'Stickers QR' };
   var KEYS = ['cards', 'stands', 'stickers'];
 
   // ---------- Rules (pure functions) ----------
@@ -73,7 +72,8 @@
     return 'corporativo';
   }
 
-  // { industry, locations, cards, stands, stickers } (quantities per location) → validated totals
+  // { industry, locations, cards, stands, stickers, varies } (quantities per location) → validated totals.
+  // varies: each branch needs its own setup, so the quantities are only a reference for the consultation.
   function compute(input) {
     var industry = Object.prototype.hasOwnProperty.call(CONFIG.industries, input.industry) ? input.industry : 'otro';
     var locations = clamp('locations', input.locations);
@@ -84,12 +84,13 @@
       perPoints += per[k];
     });
     var points = perPoints * locations;
-    return { industry: industry, locations: locations, per: per, total: total, perPoints: perPoints, points: points, pkg: recommend(points, locations) };
+    return { industry: industry, locations: locations, per: per, total: total, perPoints: perPoints, points: points,
+      varies: locations > 1 && input.varies === true, pkg: recommend(points, locations) };
   }
 
   // Shieldy interview → suggested system. Starts from where customers are attended and how many people
   // attend them; the industry preset fills the gaps. Every preferred device gets at least one unit.
-  // { industry, locations, areas: [ids], staff: id, devices: [keys] }; empty lists mean "not sure".
+  // { industry, locations, varies, areas: [ids], staff: id, devices: [keys] }; empty lists mean "not sure".
   function fromInterview(a) {
     var preset = CONFIG.industries[a.industry] || CONFIG.industries.otro;
     var has = function (id) { return a.areas.indexOf(id) !== -1; };
@@ -103,7 +104,7 @@
     if (a.devices.length) {
       KEYS.forEach(function (k) { per[k] = a.devices.indexOf(k) === -1 ? 0 : Math.max(1, per[k]); });
     }
-    return compute({ industry: a.industry, locations: a.locations, cards: per.cards, stands: per.stands, stickers: per.stickers });
+    return compute({ industry: a.industry, locations: a.locations, varies: a.varies, cards: per.cards, stands: per.stands, stickers: per.stickers });
   }
 
   function count(key, n) { return n + ' ' + DEVICES[key][n === 1 ? 0 : 1]; }
@@ -113,20 +114,29 @@
       .map(function (k) { return count(k, quantities[k]); }).join(', ');
   }
 
+  // Every device is listed, including zeros, so the request is unambiguous
+  function breakdown(quantities) {
+    return KEYS.map(function (k) { return '- ' + LABELS[k] + ': ' + quantities[k]; });
+  }
+
   // extra: optional lines ("Áreas de atención: …") added by Shieldy
   function message(result, extra) {
+    var many = result.locations > 1;
     var lines = [
       '¡Hola! Diseñé mi sistema de captación de reseñas en bizmapshieldcr.com y quiero una cotización personalizada.',
       '',
       'Tipo de negocio: ' + CONFIG.industries[result.industry].label,
-      'Sucursales: ' + result.locations
-    ];
-    if (result.locations > 1) lines.push('Por sucursal: ' + listDevices(result.per));
-    lines.push(
-      (result.locations > 1 ? 'Total: ' : 'Dispositivos: ') + listDevices(result.total),
-      'Puntos de captación: ' + result.points,
-      'Solución recomendada: ' + CONFIG.packages[result.pkg].name
-    );
+      'Sucursales: ' + result.locations,
+      '',
+      many ? 'Cantidades POR SUCURSAL:' : 'Cantidades para 1 sucursal:'
+    ].concat(breakdown(result.per), '- Puntos de captación: ' + result.perPoints);
+    if (many) {
+      lines = lines.concat('', 'TOTAL en ' + result.locations + ' sucursales:', breakdown(result.total), '- Puntos de captación: ' + result.points);
+    }
+    if (result.varies) {
+      lines.push('', 'Mis sucursales necesitan configuraciones diferentes. Estas cantidades son de referencia: quiero una asesoría para definir cada sucursal.');
+    }
+    lines.push('', 'Solución recomendada: ' + CONFIG.packages[result.pkg].name);
     return lines.concat(extra || []).join('\n');
   }
 
@@ -148,10 +158,9 @@
   // ---------- Package cards: prices appear only once approved ----------
   document.querySelectorAll('[data-pkg-price]').forEach(function (el) {
     var price = publicPrice(el.getAttribute('data-pkg-price'));
-    el.textContent = price ? 'Desde ' + price : CONFIG.quoteLabel;
-    if (!price) return;
-    var note = document.getElementById('pkg-price-note');
-    if (note) { note.textContent = CONFIG.priceNote; note.hidden = false; }
+    if (!price) return; // the static text already says how it is quoted
+    el.textContent = 'Desde ' + price;
+    el.classList.add('has-price');
   });
 
   // ---------- Interactive builder ----------
@@ -163,6 +172,7 @@
   var FIELDS = ['locations'].concat(KEYS);
   var inputs = {};
   FIELDS.forEach(function (f) { inputs[f] = byId('sb-' + f); });
+  var varies = byId('sb-varies');
   var cta = byId('sb-cta'), status = byId('sb-status'), error = byId('sb-error');
   var statusTimer, started = false;
 
@@ -173,7 +183,7 @@
   }
 
   function read() {
-    var state = { industry: typeSelect.value };
+    var state = { industry: typeSelect.value, varies: varies.checked };
     FIELDS.forEach(function (f) { state[f] = inputs[f].value; });
     return compute(state);
   }
@@ -195,7 +205,12 @@
   function render() {
     var r = read();
     byId('sb-out-locations').textContent = r.locations;
-    KEYS.forEach(function (k) { byId('sb-out-' + k).textContent = r.total[k]; });
+    KEYS.forEach(function (k) {
+      byId('sb-per-' + k).textContent = r.per[k];
+      byId('sb-out-' + k).textContent = r.total[k];
+    });
+    byId('sb-varies-row').hidden = r.locations < 2;
+    byId('sb-varies-note').hidden = !r.varies;
     byId('sb-out-points').textContent = r.points;
     byId('sb-out-points-label').textContent = r.points === 1 ? 'punto estratégico de captación' : 'puntos estratégicos de captación';
     byId('sb-out-math').textContent = r.locations > 1 ? r.perPoints + ' por sucursal × ' + r.locations + ' sucursales' : 'En 1 sucursal';
@@ -232,6 +247,7 @@
 
   typeSelect.addEventListener('change', function () { trackStart(); applyPreset(); });
   byId('sb-reset').addEventListener('click', applyPreset);
+  varies.addEventListener('change', render);
 
   form.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-step]');
@@ -266,6 +282,7 @@
     var r = compute(e.detail || {});
     typeSelect.value = r.industry;
     inputs.locations.value = r.locations;
+    varies.checked = r.varies;
     KEYS.forEach(function (k) { inputs[k].value = r.per[k]; });
     showError(null);
     render();
