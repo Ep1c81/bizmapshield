@@ -1,0 +1,105 @@
+/* Header, footer and floating controls shared by every page (markup: tools/shell.mjs).
+   Self-contained and prefixed (sn-, sf-), so it can sit next to site.css, guias.css or a page's own styles. */
+:where(html) { scroll-padding-top: 76px; }
+.sn, .sf, .m-cta, .sn-float { --sn-red: #d81f26; --sn-navy: #0d1b2a; --sn-ink: #475569; --sn-gold: #fbbf24; --sn-wa: #25d366; --sn-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; box-sizing: border-box; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+.sn *, .sf *, .m-cta *, .sn-float * { box-sizing: border-box; }
+.sn-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Header ---------- */
+.sn { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.94); -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid rgba(13,27,42,0.07); transition: box-shadow 0.3s; }
+.sn.scrolled { box-shadow: 0 6px 24px -12px rgba(13,27,42,0.22); }
+.sn-in { display: flex; align-items: center; gap: 12px; max-width: 1200px; min-height: 60px; margin: 0 auto; padding: 0 20px; }
+.sn-brand, .sf-brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--sn-display); font-size: 20px; font-weight: 800; letter-spacing: -0.5px; text-decoration: none; }
+.sn-brand { min-height: 44px; margin-right: auto; color: var(--sn-navy); }
+.sn-brand b, .sf-brand b { font-weight: 800; color: var(--sn-red); }
+.sn-links a { position: relative; display: flex; align-items: center; min-height: 44px; color: var(--sn-ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+.sn-links a:hover { color: var(--sn-navy); }
+.sn-links a[aria-current] { color: var(--sn-navy); font-weight: 700; }
+.sn-cta, .sn-links .sn-menu-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 50px; background: var(--sn-navy); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: box-shadow 0.2s, transform 0.2s; }
+.sn-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgba(13,27,42,0.6); }
+.sn-toggle { order: 4; display: none; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(13,27,42,0.16); border-radius: 12px; background: #fff; color: var(--sn-navy); cursor: pointer; }
+.sn-bars, .sn-bars::before, .sn-bars::after { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.2s, background-color 0.2s; }
+.sn-bars { position: relative; margin: 0 auto; }
+.sn-bars::before, .sn-bars::after { content: ""; position: absolute; left: 0; }
+.sn-bars::before { top: -6px; }
+.sn-bars::after { top: 6px; }
+.sn-toggle[aria-expanded="true"] .sn-bars { background: transparent; }
+.sn-toggle[aria-expanded="true"] .sn-bars::before { transform: translateY(6px) rotate(45deg); }
+.sn-toggle[aria-expanded="true"] .sn-bars::after { transform: translateY(-6px) rotate(-45deg); }
+
+@media (min-width: 1000px) {
+  .sn-links { display: flex; gap: 24px; margin-right: 12px; }
+  .sn-links .sn-menu-cta { display: none; }
+  .sn-links a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; border-radius: 2px; background: var(--sn-red); }
+}
+@media (max-width: 999px) {
+  /* Without JavaScript the links wrap under the logo; with it they become the menu panel */
+  .sn-in { flex-wrap: wrap; }
+  .sn-links { order: 5; display: flex; flex-wrap: wrap; gap: 0 18px; width: 100%; }
+  .js .sn-in { flex-wrap: nowrap; }
+  .js .sn-toggle { display: block; }
+  .js .sn-links { display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - 62px); max-height: calc(100dvh - 62px); overflow-y: auto; padding: 8px 20px 20px; background: #fff; border-top: 1px solid rgba(13,27,42,0.07); box-shadow: 0 24px 40px -20px rgba(13,27,42,0.45); }
+  .js .sn-links.open { display: block; }
+  .js .sn-links a { min-height: 50px; padding-left: 14px; border-bottom: 1px solid rgba(13,27,42,0.07); font-size: 16px; }
+  .js .sn-links a[aria-current] { box-shadow: inset 3px 0 0 var(--sn-red); }
+  .js .sn-links .sn-menu-cta { margin-top: 16px; padding: 0 18px; border: 0; box-shadow: none; color: #fff; }
+}
+@media (max-width: 479px) { .sn-cta { display: none; } }
+@media (max-width: 999px) and (min-width: 480px) { .sn-links .sn-menu-cta { display: none; } }
+
+/* ---------- Footer ---------- */
+.sf { padding: 44px 0 32px; background: var(--sn-navy); color: rgba(255,255,255,0.78); font-size: 14px; line-height: 1.5; text-align: left; border: 0; }
+.sf-in { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.sf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; }
+.sf-about { grid-column: 1 / -1; }
+.sf p, .sf ul, .sf li { margin: 0; padding: 0; color: inherit; font-size: inherit; list-style: none; }
+.sf .sf-brand { margin-bottom: 6px; color: #fff; font-size: 20px; }
+.sf .sf-brand b { color: #ff5a60; }
+.sf h2 { margin: 0 0 6px; color: var(--sn-gold); font: 800 13px/1.4 var(--sn-display); letter-spacing: 1.2px; text-transform: uppercase; }
+.sf a { display: inline-block; padding: 5px 0; color: rgba(255,255,255,0.88); font-weight: 400; text-decoration: none; overflow-wrap: anywhere; }
+.sf a:hover { color: var(--sn-gold); text-decoration: underline; }
+.sf-fine { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.66); font-size: 12px; line-height: 1.6; }
+.sf .sf-fine p + p { margin-top: 8px; }
+.sf-fine strong { color: inherit; }
+@media (min-width: 900px) { .sf-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; } .sf-about { grid-column: auto; } .sf a { padding: 3px 0; } }
+@media (max-width: 899px) { .sf a { padding: 9px 0; } }
+@media (max-width: 759px) { .sf { padding-bottom: calc(96px + env(safe-area-inset-bottom)); } }
+
+/* ---------- Floating controls ---------- */
+.wa-float, .to-top { position: fixed; display: flex; align-items: center; justify-content: center; border-radius: 50%; text-decoration: none; transition: transform 0.25s, opacity 0.25s, visibility 0.25s; }
+.wa-float { right: 18px; bottom: 18px; z-index: 90; width: 58px; height: 58px; background: var(--sn-wa); color: var(--sn-navy); font-size: 26px; box-shadow: 0 14px 30px -8px rgba(37,211,102,0.7); }
+.wa-float:hover { transform: scale(1.06); }
+.to-top { left: 18px; bottom: 18px; z-index: 90; width: 46px; height: 46px; border: 1px solid rgba(13,27,42,0.14); background: rgba(255,255,255,0.96); color: var(--sn-navy); box-shadow: 0 10px 24px -10px rgba(13,27,42,0.5); }
+.js .to-top:not(.show) { opacity: 0; visibility: hidden; }
+#shieldy-root { transition: opacity 0.25s, visibility 0.25s; }
+
+/* Sticky bar on phones (it replaces the floating WhatsApp button there) */
+.m-cta { display: none; }
+@media (max-width: 640px) {
+  .m-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; display: flex; align-items: center; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.97); border-top: 1px solid rgba(13,27,42,0.1); box-shadow: 0 -8px 24px -12px rgba(13,27,42,0.25); transition: transform 0.3s, visibility 0.3s; }
+  .js .m-cta:not(.show) { transform: translateY(110%); visibility: hidden; }
+  .m-cta a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; font-size: 14px; font-weight: 700; color: var(--sn-navy); text-decoration: none; white-space: nowrap; }
+  .m-cta .m-cta-main { flex: 1; gap: 8px; padding: 0 10px; border-radius: 14px; background: var(--sn-wa); }
+  .m-cta .m-cta-sec { padding: 0 8px; }
+  body:has(.m-cta) .wa-float { display: none; }
+  body:has(.m-cta) .to-top { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  /* The assistant would cover the opening text on a phone: it waits until that has scrolled away */
+  html.js:not(.past-hero) #shieldy-root:not(:has(#shieldy-panel:not([hidden]))) { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+@media (max-width: 759px) {
+  body:has(.m-bar) .wa-float { display: none; }
+  body:has(.m-bar) .to-top { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+/* Builder on screen: nothing floats over its buttons unless there is free space beside it */
+@media (max-width: 1320px) {
+  html.tool-in-view :is(.wa-float, .to-top, #shieldy-root:not(:has(#shieldy-panel:not([hidden])))) { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+/* Mobile menu open: it must not sit under the assistant */
+html.menu-open :is(.wa-float, .to-top, .m-cta, #shieldy-root) { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.sn a:focus-visible, .sn button:focus-visible, .to-top:focus-visible, .m-cta a:focus-visible { outline: 3px solid var(--sn-navy); outline-offset: 2px; border-radius: 10px; }
+.sf a:focus-visible { outline: 3px solid var(--sn-gold); outline-offset: 2px; border-radius: 4px; }
+.sn-cta:focus-visible, .to-top:focus-visible { border-radius: 50px !important; }
+.wa-float:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px var(--sn-navy); }
+@media (prefers-reduced-motion: reduce) { .sn *, .wa-float, .to-top, .m-cta { transition: none !important; } .wa-float:hover, .sn-cta:hover { transform: none; } }
+@media print { .sn, .m-cta, .sn-float, #shieldy-root { display: none; } }

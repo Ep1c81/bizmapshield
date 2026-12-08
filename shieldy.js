@@ -295,12 +295,18 @@
   }
   function adjust() {
     const r = interview.result;
-    document.dispatchEvent(new CustomEvent('bms:solucion', { detail: { industry: r.industry, locations: r.locations, varies: r.varies, ...r.per } }));
     const section = document.getElementById('disena-tu-solucion');
+    const type = document.getElementById('sb-type');
+    if (!type) {
+      // The builder has its own page: carry the recommendation in the link
+      location.href = '/configurador.html' + SOL.toQuery(r);
+      return;
+    }
+    document.dispatchEvent(new CustomEvent('bms:solucion', { detail: { industry: r.industry, locations: r.locations, varies: r.varies, ...r.per } }));
     resultActions();
     toggle(false);
     section.scrollIntoView({ block: 'start' });
-    document.getElementById('sb-type').focus({ preventScroll: true });
+    type.focus({ preventScroll: true });
   }
   function openQuote() {
     say('Dejanos tus datos y te contactamos con la cotización.');

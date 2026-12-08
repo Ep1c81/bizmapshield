@@ -13,14 +13,16 @@ Property: `G-H999LY10ZN`. All tracking lives in [`assets/analytics.js`](assets/a
 | `shieldy_lead_failed` | The quote-form lead was **not** saved | `source` (`design`) |
 | `solution_builder_start` | First interaction with the "Diseñá tu sistema" builder (once per page view) | `business_type` |
 | `shieldy_design_start` / `shieldy_design_complete` | Shieldy's solution interview is started / reaches a recommendation | `package`, `points` (complete only) |
-| `view_solutions` | "Conocé nuestros sistemas" button in the hero | `cta_location` (`hero`) |
+| `view_solutions` | Links to `soluciones.html` from the hero and the product carousel | `cta_location` (`hero`, `carousel`) |
+| `open_builder` | Any link to `configurador.html` | `cta_location` (`navbar`, `menu`, `home_builder`, `industria_hotel`, `paquetes_builder`, …) |
+| `explore_card` | The four "explore" cards on the homepage | `cta_location` (`explore_paquetes`, `explore_industrias`, `explore_casos_de_exito`, `explore_empresas`) |
 | `pricing_plan_clicked` | A plan's or package's WhatsApp button (sent together with that click's `generate_lead`) | `plan` (`esencial` / `crecimiento` / `profesional` / `corporativo`; `basico` / `pro` / `premium` before December 2026), `method` |
-| `view_pricing` | "Ver precios" link under the diagnosis form or in the mobile sticky bar | `cta_location` (`diagnostico`, `sticky_bar`) |
+| `view_pricing` | "Ver precios" / "Ver paquetes" links (diagnosis form, mobile sticky bar, closing sections) | `cta_location` (`diagnostico`, `sticky_bar`) |
 | `faq_open` | A FAQ question is expanded | `faq_question` |
 | `save_contact` | "Guardar contacto" on `card.html` | `cta_location` |
 | `roi_calculator` | First time a visitor releases a revenue-calculator slider (once per page view) | `daily_customers`, `avg_ticket` |
 | `ba_toggle` | The "Sin / Con BizMapShield" switch is flipped | `state` (`on` / `off`) |
-| `qr_demo_open` | "Toca aquí / O ábrelo aquí" link under the hero QR demo | `cta_location` (`hero_qr`) |
+| `qr_demo_open` | "Toca aquí / O ábrelo aquí" link under the live QR demo (`soluciones.html`) | `cta_location` (`hero_qr`) |
 
 No event ever contains the visitor's name, business, phone or message. Shieldy events only carry the values above.
 

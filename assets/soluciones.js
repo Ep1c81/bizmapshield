@@ -1,12 +1,18 @@
 /* BizMapShield: solution packages, recommendation rules and the "Diseñá tu solución" builder.
  *
- * Single source of truth for packages, prices and industry presets. Used by the homepage sections
- * (#paquetes and #disena-tu-solucion) and by Shieldy (shieldy.js). No dependencies, no API calls.
+ * Single source of truth for packages, prices and industry presets. Used by the package cards
+ * (paquetes.html), the builder (configurador.html) and Shieldy (shieldy.js). No dependencies, no API calls.
+ *
+ * LINKS THAT PRE-FILL THE BUILDER (every value is validated; anything else is ignored)
+ *   configurador.html?tipo=hotel&sucursales=3&tarjetas=2&stands=1&stickers=4&distintas=1
+ *   tipo: an id from CONFIG.industries. Quantities are per location; the missing ones use the industry preset.
+ *
+ * If a preset in CONFIG.industries changes, update the suggested quantities in industrias.html too.
  *
  * HOW TO PUBLISH OR CHANGE A PACKAGE PRICE (owner approval required)
  *   In CONFIG.packages set startingPrice and priceApproved: true. The card then shows "Desde ₡…".
- *   index.html carries the approved Esencial price as static text too (card, FAQ, structured data), and so
- *   do shieldy.js and tarjetas-nfc-resenas-google-costa-rica.html: update them if that price changes.
+ *   The approved Esencial price is also static text in index.html, paquetes.html, shieldy.js and
+ *   tarjetas-nfc-resenas-google-costa-rica.html (cards, FAQ, metadata): update them if that price changes.
  *   Do NOT store prices that are still pending approval here: this file is public, and anyone can
  *   read it in the browser even while priceApproved is false.
  */
@@ -140,6 +146,36 @@
     return lines.concat(extra || []).join('\n');
   }
 
+  // ---------- Builder links ----------
+  var PARAMS = { locations: 'sucursales', cards: 'tarjetas', stands: 'stands', stickers: 'stickers' };
+
+  // Query string → builder state, or null when it carries nothing usable
+  function fromQuery(search) {
+    var q = new URLSearchParams(search);
+    var known = Object.prototype.hasOwnProperty.call(CONFIG.industries, q.get('tipo'));
+    var industry = known ? q.get('tipo') : Object.keys(CONFIG.industries)[0];
+    var state = { industry: industry, locations: 1, varies: q.get('distintas') === '1' };
+    var found = known;
+    KEYS.forEach(function (k) { state[k] = CONFIG.industries[industry][k]; });
+    Object.keys(PARAMS).forEach(function (f) {
+      var raw = q.get(PARAMS[f]);
+      if (!/^\d{1,4}$/.test(raw || '')) return;
+      state[f] = clamp(f, raw);
+      found = true;
+    });
+    return found ? compute(state) : null;
+  }
+
+  // Builder state → query string. Other parameters (utm_…) are kept.
+  function toQuery(result, search) {
+    var q = new URLSearchParams(search || '');
+    q.set('tipo', result.industry);
+    q.set(PARAMS.locations, result.locations);
+    KEYS.forEach(function (k) { q.set(PARAMS[k], result.per[k]); });
+    if (result.varies) q.set('distintas', '1'); else q.delete('distintas');
+    return '?' + q.toString();
+  }
+
   function whatsappUrl(text) {
     return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(text);
   }
@@ -152,7 +188,8 @@
 
   window.BMS_SOLUCIONES = {
     config: CONFIG, clamp: clamp, recommend: recommend, compute: compute, fromInterview: fromInterview,
-    listDevices: listDevices, message: message, whatsappUrl: whatsappUrl, publicPrice: publicPrice
+    listDevices: listDevices, message: message, whatsappUrl: whatsappUrl, publicPrice: publicPrice,
+    fromQuery: fromQuery, toQuery: toQuery
   };
 
   // ---------- Package cards: prices appear only once approved ----------
@@ -174,13 +211,19 @@
   FIELDS.forEach(function (f) { inputs[f] = byId('sb-' + f); });
   var varies = byId('sb-varies');
   var cta = byId('sb-cta'), status = byId('sb-status'), error = byId('sb-error');
-  var statusTimer, started = false;
+  var statusTimer, urlTimer, started = false;
 
   function trackStart() {
     if (started) return;
     started = true;
     try { if (typeof window.bmsTrack === 'function') window.bmsTrack('solution_builder_start', { business_type: typeSelect.value }); } catch (e) { /* tracking is best-effort */ }
   }
+
+  // Only a visitor's own changes are written to the address
+  var touched = false;
+  ['input', 'change', 'click'].forEach(function (type) {
+    form.addEventListener(type, function () { touched = true; }, true);
+  });
 
   function read() {
     var state = { industry: typeSelect.value, varies: varies.checked };
@@ -230,12 +273,28 @@
       cta.setAttribute('aria-disabled', 'true');
     }
 
+    // Keep the combination in the address: reloading, sharing or coming back with the browser restores it
+    clearTimeout(urlTimer);
+    urlTimer = setTimeout(function () {
+      if (!touched) return;
+      try { history.replaceState(history.state, '', toQuery(r, location.search) + location.hash); } catch (e) { /* not essential */ }
+    }, 250);
+
     clearTimeout(statusTimer);
     statusTimer = setTimeout(function () {
       status.textContent = r.pkg
         ? 'Total: ' + r.points + (r.points === 1 ? ' punto' : ' puntos') + ' de captación. Solución recomendada: ' + CONFIG.packages[r.pkg].name + '.'
         : 'Agregá al menos un punto de captación.';
     }, 600);
+  }
+
+  function load(r) {
+    typeSelect.value = r.industry;
+    inputs.locations.value = r.locations;
+    varies.checked = r.varies;
+    KEYS.forEach(function (k) { inputs[k].value = r.per[k]; });
+    showError(null);
+    render();
   }
 
   function applyPreset() {
@@ -278,16 +337,9 @@
   form.addEventListener('submit', function (e) { e.preventDefault(); });
 
   // Shieldy hands over its recommendation so the visitor can fine-tune it here
-  document.addEventListener('bms:solucion', function (e) {
-    var r = compute(e.detail || {});
-    typeSelect.value = r.industry;
-    inputs.locations.value = r.locations;
-    varies.checked = r.varies;
-    KEYS.forEach(function (k) { inputs[k].value = r.per[k]; });
-    showError(null);
-    render();
-  });
+  document.addEventListener('bms:solucion', function (e) { touched = true; load(compute(e.detail || {})); });
 
-  // Browsers restore old field values on reload/back: render from whatever is there
-  render();
+  // Links from industrias.html, empresas.html or Shieldy on another page
+  var linked = fromQuery(location.search);
+  if (linked) load(linked); else render();
 })();
