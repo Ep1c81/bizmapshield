@@ -82,6 +82,7 @@ h1 span { color: var(--gold-bright); }
 .steps > li { counter-increment: s; position: relative; padding: 2px 0 6px 46px; margin-bottom: 14px; }
 .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font: 800 15px var(--font-display); }
 .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+.table-wrap:focus-visible { outline-color: var(--navy); }
 table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
 th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { background: var(--surface-2); font-family: var(--font-display); color: var(--navy); }
