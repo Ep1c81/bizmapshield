@@ -44,6 +44,17 @@ const wa = (text) => `${WA}?text=${encodeURIComponent(text)}`;
 const LOGO =
   '<svg width="26" height="30" viewBox="0 0 56 64" aria-hidden="true"><path d="M28 2 52 11v20c0 15-10 26-24 31C14 57 4 46 4 31V11z" fill="#d81f26"/><path d="M28 18a9 9 0 0 0-9 9c0 7 9 16 9 16s9-9 9-16a9 9 0 0 0-9-9zm0 12.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" fill="#fff"/></svg>';
 
+const ICONS = {
+  facebook: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.9 3.78-3.9 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>',
+  instagram: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg>',
+};
+// Official profiles. Keep the same list in "sameAs" of the #business structured data in each page.
+const SOCIAL = [
+  ['facebook', 'https://www.facebook.com/profile.php?id=61593895952541', 'Facebook', 'Facebook de BizMapShield'],
+  ['instagram', 'https://www.instagram.com/bizmapshieldcr/', '@bizmapshieldcr', 'Instagram @bizmapshieldcr, perfil principal'],
+  ['instagram', 'https://www.instagram.com/bizmapshield26/', '@bizmapshield26', 'Instagram @bizmapshield26, perfil secundario'],
+];
+
 const blocks = {
   // html.js switches on the menu button, carousel and tabs; without it everything is simply visible
   head: () => `<script>document.documentElement.classList.add('js');</script>
@@ -71,6 +82,9 @@ ${NAV.map(([href, label]) => `      <a href="${href}"${href === active ? ' aria-
         <p>San José, Mata Redonda, Costa Rica</p>
         <p><a href="${WA}" target="_blank" rel="noopener">WhatsApp +506 6388 9598</a></p>
         <p><a href="mailto:premium@auralinkdigital.com">premium@auralinkdigital.com</a></p>
+        <ul class="sf-social" aria-label="Redes sociales">
+${SOCIAL.map(([icon, href, text, label]) => `          <li><a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label} (se abre en una nueva pestaña)">${ICONS[icon]}<span>${text}</span></a></li>`).join('\n')}
+        </ul>
       </div>
       <div>
         <h2>Soluciones</h2>

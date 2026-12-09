@@ -58,6 +58,9 @@
 .sf h2 { margin: 0 0 6px; color: var(--sn-gold); font: 800 13px/1.4 var(--sn-display); letter-spacing: 1.2px; text-transform: uppercase; }
 .sf a { display: inline-block; padding: 5px 0; color: rgba(255,255,255,0.88); font-weight: 400; text-decoration: none; overflow-wrap: anywhere; }
 .sf a:hover { color: var(--sn-gold); text-decoration: underline; }
+.sf .sf-social { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 6px; }
+.sf .sf-social a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; }
+.sf-social svg { flex: none; }
 .sf-fine { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.66); font-size: 12px; line-height: 1.6; }
 .sf .sf-fine p + p { margin-top: 8px; }
 .sf-fine strong { color: inherit; }
