@@ -630,7 +630,8 @@ ol.steps { list-style: none; }
 .how-photo.tilt { transition: clip-path 1.2s var(--ease), opacity 0.8s ease, transform 0.5s var(--ease); }
 /* Cards that tilt but are not .price-card (already relative): give the shine overlay a box. */
 .ex-card.tilt, .trial-banner.tilt { position: relative; }
-.ex-card.tilt { transition: transform 0.5s var(--ease), border-color 0.25s, box-shadow 0.25s; }
+.ex-card.tilt { --lift: 0px; transition: transform 0.5s var(--ease), border-color 0.25s, box-shadow 0.25s; }
+.ex-card.tilt.is-tilting, .price-card.tilt.is-tilting { --lift: -6px; }
 .tilt.is-tilting { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px)); transition: transform 0.12s linear, box-shadow 0.35s var(--ease); box-shadow: var(--shadow-lg); }
 .tilt::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,0.32), transparent 45%); opacity: 0; transition: opacity 0.35s ease; }
 .tilt.is-tilting::before { opacity: 1; }
