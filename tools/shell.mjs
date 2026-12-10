@@ -80,6 +80,7 @@ ${NAV.map(([href, label]) => `      <a href="${href}"${href === active ? ' aria-
         <p class="sf-brand">${LOGO}<span><b>Biz</b>Map<b>Shield</b></span></p>
         <p>Google Review Collection Engine</p>
         <p>San José, Mata Redonda, Costa Rica</p>
+        <p>Lunes a sábado, 9:00 a.&nbsp;m. – 5:00 p.&nbsp;m. · Domingo cerrado</p>
         <p><a href="${WA}" target="_blank" rel="noopener">WhatsApp +506 6388 9598</a></p>
         <p><a href="mailto:premium@auralinkdigital.com">premium@auralinkdigital.com</a></p>
         <ul class="sf-social" aria-label="Redes sociales">
