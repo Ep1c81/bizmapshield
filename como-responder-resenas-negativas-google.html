@@ -154,12 +154,21 @@
 
 <h2>La estructura de una buena respuesta</h2>
 <p>Cuatro pasos cortos, en este orden:</p>
-<ol>
-  <li><strong>Agradecé y nombrá a la persona.</strong> "Gracias por tomarte el tiempo de contarnos, [nombre]."</li>
-  <li><strong>Reconocé sin excusas.</strong> "Lamentamos que tu visita no fuera como esperabas." Nada de "pero" ni de echar culpas.</li>
-  <li><strong>Ofrecé una solución.</strong> Mostrá que querés arreglarlo, no cerrar el tema.</li>
-  <li><strong>Llevalo a privado.</strong> Dale un WhatsApp o correo para resolver los detalles fuera de la vista pública.</li>
-</ol>
+<style>
+.reply-flow{margin:24px 0;display:grid;gap:12px}
+.reply-flow .rf-step{display:flex;gap:14px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:transform .18s ease,box-shadow .18s ease}
+.reply-flow .rf-step:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.reply-flow .rf-n{flex:none;width:30px;height:30px;border-radius:8px;background:var(--red);color:#fff;font:800 15px var(--font-display);display:flex;align-items:center;justify-content:center}
+.reply-flow .rf-step b{color:var(--navy)}
+.reply-flow .rf-step p{margin:3px 0 0;color:var(--ink-2);font-size:15px}
+@media (prefers-reduced-motion:reduce){.reply-flow .rf-step{transition:none}}
+</style>
+<div class="reply-flow">
+  <div class="rf-step"><span class="rf-n" aria-hidden="true">1</span><div><b>Agradecé y nombrá a la persona</b><p>«Gracias por tomarte el tiempo de contarnos, [nombre].»</p></div></div>
+  <div class="rf-step"><span class="rf-n" aria-hidden="true">2</span><div><b>Reconocé sin excusas</b><p>«Lamentamos que tu visita no fuera como esperabas.» Nada de «pero» ni de echar culpas.</p></div></div>
+  <div class="rf-step"><span class="rf-n" aria-hidden="true">3</span><div><b>Ofrecé una solución</b><p>Mostrá que querés arreglarlo, no cerrar el tema.</p></div></div>
+  <div class="rf-step"><span class="rf-n" aria-hidden="true">4</span><div><b>Llevalo a privado</b><p>Dale un WhatsApp o correo para resolver los detalles fuera de la vista pública.</p></div></div>
+</div>
 
 <h2>Ejemplos según la situación</h2>
 
