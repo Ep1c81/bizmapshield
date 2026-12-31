@@ -19,7 +19,7 @@
     { id: 'stand-standard',   key: 'stands',   edition: 'standard', type: 'stands',   img: 'assets/catalog/01-stand-standard.webp',
       desc: 'Convertí tu mostrador en un punto de conexión directa con las reseñas de Google.', alt: 'Stand NFC + QR Standard sobre un mostrador' },
     { id: 'stand-premium',    key: 'stands',   edition: 'premium',  type: 'stands',   img: 'assets/catalog/02-stand-premium.webp',
-      desc: 'Tu identidad corporativa y nuestra tecnología, integradas en una solución exclusiva para tu negocio.', alt: 'Stand personalizado con la identidad de un negocio ficticio' },
+      desc: 'Tu identidad corporativa y nuestra tecnología, integradas en una solución exclusiva para tu negocio.', alt: 'Ejemplo de stand NFC + QR personalizado para Dogmático' },
     { id: 'tarjeta-standard', key: 'cards',    edition: 'standard', type: 'tarjetas', img: 'assets/catalog/03-tarjeta-standard.webp',
       desc: 'Facilitá que tus clientes compartan su experiencia desde cualquier punto de atención.', alt: 'Tarjeta NFC + QR Standard' },
     { id: 'tarjeta-premium',  key: 'cards',    edition: 'premium',  type: 'tarjetas', img: 'assets/catalog/04-tarjeta-premium.webp',
