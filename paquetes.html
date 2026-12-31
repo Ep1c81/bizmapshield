@@ -29,6 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/site.css" />
 <link rel="stylesheet" href="assets/pricing-editions.css" />
+<link rel="stylesheet" href="assets/catalog.css" />
 <!-- shell:head -->
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="assets/shell.css" />
@@ -125,6 +126,7 @@
       <a href="./">Inicio</a>
       <a href="soluciones.html">Soluciones</a>
       <a href="paquetes.html" aria-current="page">Paquetes</a>
+      <a href="catalogo.html">Catálogo</a>
       <a href="industrias.html">Industrias</a>
       <a href="empresas.html">Empresas</a>
       <a href="casos-de-exito.html">Resultados</a>
@@ -148,54 +150,27 @@
   </div>
 </section>
 
-<!-- ============ EDICIONES Y PRECIOS OFICIALES (precios: CONFIG.products en assets/soluciones.js) ============ -->
-<section class="pricing has-orbs" id="ediciones">
+<!-- ============ CATÁLOGO: vitrina compacta (catálogo completo en catalogo.html) ============ -->
+<section class="showcase" id="ediciones" aria-labelledby="showcase-title-pkg">
   <div class="container">
-    <div class="section-head reveal">
-      <span class="section-label">Ediciones</span>
-      <h2>Tu reputación merece una solución <span class="red">a la altura de tu negocio.</span></h2>
-      <p>Elegí la solución inteligente que mejor se adapta a tu negocio y convertí cada visita en una oportunidad para fortalecer tu reputación.</p>
+    <div class="showcase-head reveal">
+      <span class="section-label">Catálogo</span>
+      <h2 id="showcase-title-pkg">Más oportunidades para que tus clientes <span class="red">compartan su experiencia.</span></h2>
+      <p>Explorá cada solución, elegí tus productos y pedí tu cotización directamente desde la web.</p>
     </div>
-    <div class="editions-grid">
-      <article class="edition glass reveal" aria-labelledby="ed-standard">
-        <figure class="edition-art"><img src="assets/producto-tarjeta-nfc.webp" width="840" height="600" loading="lazy" decoding="async" alt="Ilustración referencial de una tarjeta NFC + QR de BizMapShield" /><figcaption>Ilustración referencial</figcaption></figure>
-        <p class="edition-kicker">Edición</p>
-        <h3 id="ed-standard">Standard</h3>
-        <ul class="edition-prices" aria-label="Precios de la edición Standard">
-          <li><span data-product-name="cards" data-edition="standard">Tarjeta NFC + QR</span><b data-price="cards" data-edition="standard"></b></li>
-          <li><span data-product-name="stands" data-edition="standard">Stand NFC + QR</span><b data-price="stands" data-edition="standard"></b></li>
-          <li><span data-product-name="stickers" data-edition="standard">Sticker inteligente NFC</span><b data-price="stickers" data-edition="standard"></b></li>
-        </ul>
-        <ul class="edition-features">
-          <li><span class="check" aria-hidden="true">✓</span> Configuración NFC y QR, según el dispositivo.</li>
-          <li><span class="check" aria-hidden="true">✓</span> Conexión directa a reseñas de Google.</li>
-          <li><span class="check" aria-hidden="true">✓</span> Programación y pruebas de funcionamiento.</li>
-          <li><span class="check" aria-hidden="true">✓</span> Asesoría de implementación.</li>
-        </ul>
-      </article>
-      <article class="edition is-premium glass reveal" aria-labelledby="ed-premium">
-        <figure class="edition-art"><img src="assets/illustrations/stand-nfc-960.webp" width="960" height="540" loading="lazy" decoding="async" alt="Ilustración referencial de un stand NFC + QR personalizado de BizMapShield" /><figcaption>Ilustración referencial</figcaption></figure>
-        <p class="edition-kicker">Edición</p>
-        <h3 id="ed-premium">Premium Custom</h3>
-        <ul class="edition-prices" aria-label="Precios de la edición Premium Custom">
-          <li><span data-product-name="cards" data-edition="premium">Tarjeta NFC + QR</span><b data-price="cards" data-edition="premium"></b></li>
-          <li><span data-product-name="stands" data-edition="premium">Stand NFC + QR</span><b data-price="stands" data-edition="premium"></b></li>
-          <li><span data-product-name="stickers" data-edition="premium">Sticker inteligente NFC</span><b data-price="stickers" data-edition="premium"></b></li>
-        </ul>
-        <ul class="edition-features">
-          <li><span class="check" aria-hidden="true">✓</span> Todo lo incluido en Standard.</li>
-          <li><span class="check" aria-hidden="true">✓</span> Personalización con logo y colores corporativos.</li>
-          <li><span class="check" aria-hidden="true">✓</span> Diseño gráfico profesional.</li>
-          <li><span class="check" aria-hidden="true">✓</span> Acabado personalizado.</li>
-          <li><span class="check" aria-hidden="true">✓</span> Una revisión de diseño incluida.</li>
-        </ul>
-      </article>
+    <div class="showcase-rail reveal">
+        <a class="showcase-item" href="catalogo.html#producto-stand-standard" data-track="explore_card" data-cta="showcase_stand-standard"><img src="assets/catalog/01-stand-standard.webp" width="960" height="720" loading="lazy" decoding="async" alt="Stand NFC + QR Standard" /><span data-product-name="stands" data-edition="standard">Stand NFC + QR Standard</span><b data-price="stands" data-edition="standard"></b></a>
+        <a class="showcase-item" href="catalogo.html#producto-stand-premium" data-track="explore_card" data-cta="showcase_stand-premium"><img src="assets/catalog/02-stand-premium.webp" width="960" height="720" loading="lazy" decoding="async" alt="Stand personalizado NFC + QR" /><span data-product-name="stands" data-edition="premium">Stand personalizado NFC + QR</span><b data-price="stands" data-edition="premium"></b></a>
+        <a class="showcase-item" href="catalogo.html#producto-tarjeta-standard" data-track="explore_card" data-cta="showcase_tarjeta-standard"><img src="assets/catalog/03-tarjeta-standard.webp" width="960" height="720" loading="lazy" decoding="async" alt="Tarjeta NFC + QR Standard" /><span data-product-name="cards" data-edition="standard">Tarjeta NFC + QR Standard</span><b data-price="cards" data-edition="standard"></b></a>
+        <a class="showcase-item" href="catalogo.html#producto-tarjeta-premium" data-track="explore_card" data-cta="showcase_tarjeta-premium"><img src="assets/catalog/04-tarjeta-premium.webp" width="960" height="720" loading="lazy" decoding="async" alt="Tarjeta personalizada NFC + QR" /><span data-product-name="cards" data-edition="premium">Tarjeta personalizada NFC + QR</span><b data-price="cards" data-edition="premium"></b></a>
+        <a class="showcase-item" href="catalogo.html#producto-sticker-standard" data-track="explore_card" data-cta="showcase_sticker-standard"><img src="assets/catalog/05-sticker-standard.webp" width="960" height="720" loading="lazy" decoding="async" alt="Sticker inteligente NFC" /><span data-product-name="stickers" data-edition="standard">Sticker inteligente NFC</span><b data-price="stickers" data-edition="standard"></b></a>
+        <a class="showcase-item" href="catalogo.html#producto-sticker-premium" data-track="explore_card" data-cta="showcase_sticker-premium"><img src="assets/catalog/06-sticker-premium.webp" width="960" height="720" loading="lazy" decoding="async" alt="Sticker inteligente NFC personalizado" /><span data-product-name="stickers" data-edition="premium">Sticker inteligente NFC personalizado</span><b data-price="stickers" data-edition="premium"></b></a>
     </div>
-    <div class="editions-cta reveal">
-      <a class="btn btn-primary" href="paquetes.html?prueba=1#prueba-gratis" data-shieldy="trial" aria-controls="shieldy-panel" data-track="start_trial" data-cta="editions_trial">Solicitar mi prueba GRATIS de 14 días</a>
-      <a class="price-cta secondary" href="https://wa.me/50663889598?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n%20personalizada%20de%20BizMapShield%20para%20mi%20negocio." target="_blank" rel="noopener" data-cta="editions_quote" aria-label="Solicitar cotización personalizada por WhatsApp (se abre en una nueva pestaña)">Solicitar cotización personalizada</a>
-      <p class="editions-fine">Nuestros productos facilitan que tus clientes dejen reseñas auténticas en tu perfil de Google. No garantizamos cantidad de reseñas, posiciones en Google Maps ni ventas.</p>
+    <div class="showcase-cta reveal">
+      <a class="btn btn-primary" href="catalogo.html" data-track="explore_catalog" data-cta="ediciones_catalog">Explorar catálogo</a>
+      <a class="price-cta secondary" href="paquetes.html?prueba=1#prueba-gratis" data-shieldy="trial" aria-controls="shieldy-panel" data-track="start_trial" data-cta="ediciones_trial">Probar 14 días gratis</a>
     </div>
+    <p class="showcase-fine">Imágenes ilustrativas. Precios en colones.</p>
   </div>
 </section>
 

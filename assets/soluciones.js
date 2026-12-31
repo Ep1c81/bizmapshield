@@ -50,6 +50,19 @@
       premium:  { name: 'Premium Custom' }
     },
 
+    // Featured package. Retail value is calculated from products above; only the package price is stored.
+    bundles: {
+      bms360: {
+        name: 'BizMapShield 360',
+        price: 49900,
+        items: [
+          { key: 'stands',   edition: 'standard', qty: 1 },
+          { key: 'stickers', edition: 'standard', qty: 2 },
+          { key: 'cards',    edition: 'standard', qty: 1 }
+        ]
+      }
+    },
+
     // Suggested devices per location. crmType: the business types the CRM already receives from Shieldy.
     industries: {
       barberia:    { label: 'Barbería',          cards: 3, stands: 1, stickers: 2, crmType: 'Barbería o salón' },
@@ -154,6 +167,13 @@
     return p && Object.prototype.hasOwnProperty.call(p.prices, edition) ? p.prices[edition] : null;
   }
 
+  // Featured package: retail value from the centralized unit prices, package price and savings
+  function bundleSummary(id) {
+    var b = CONFIG.bundles[id];
+    var retail = b.items.reduce(function (sum, it) { return sum + unitPrice(it.key, it.edition) * it.qty; }, 0);
+    return { id: id, name: b.name, price: b.price, retail: retail, savings: retail - b.price, items: b.items };
+  }
+
   // Commercial name of a device in an edition
   function productName(key, edition) {
     var p = CONFIG.products[key];
@@ -244,7 +264,8 @@
   window.BMS_SOLUCIONES = {
     config: CONFIG, clamp: clamp, recommend: recommend, compute: compute, fromInterview: fromInterview,
     listDevices: listDevices, message: message, whatsappUrl: whatsappUrl, publicPrice: publicPrice,
-    fromQuery: fromQuery, toQuery: toQuery, unitPrice: unitPrice, productName: productName, formatCRC: formatCRC, quote: quote
+    fromQuery: fromQuery, toQuery: toQuery, unitPrice: unitPrice, productName: productName, formatCRC: formatCRC, quote: quote,
+    bundleSummary: bundleSummary
   };
 
   // ---------- Official prices and names: rendered from CONFIG so every page shows the same values ----------
