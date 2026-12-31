@@ -52,9 +52,9 @@
   }
   const answers = {
     funciona:
-      'Analizamos por dónde pasan tus clientes y diseñamos una combinación de tarjetas NFC, stands y stickers QR para tu negocio. Tus clientes tocan o escanean y llegan a la página oficial de reseñas de tu negocio en Google. Cada persona decide libremente si deja una opinión y qué calificación dar.',
+      'Analizamos por dónde pasan tus clientes y diseñamos una combinación de tarjetas NFC, stands y stickers inteligentes NFC para tu negocio. Tus clientes tocan o escanean y llegan a la página oficial de reseñas de tu negocio en Google. Cada persona decide libremente si deja una opinión y qué calificación dar.',
     precios:
-      'BizMapShield Esencial empieza desde ₡19,900. El precio final depende de los dispositivos que elijás y de la implementación. Crecimiento y Profesional se cotizan según tu caso, y para varias sucursales preparamos una propuesta corporativa.',
+      'Tenemos dos ediciones: Standard y Premium Custom. Los precios por equipo están en la sección de ediciones de paquetes.html. El total depende de las cantidades que elijas, y los impuestos, el envío y la instalación se confirman en tu cotización.',
     garantia:
       'Garantizamos la correcta configuración y funcionamiento de tu sistema de captación de reseñas NFC y QR. Si se presenta algún inconveniente técnico atribuible a nuestra implementación durante los primeros 30 días hábiles, lo solucionamos sin costo adicional. No garantizamos una cantidad de reseñas, ventas ni posiciones en Google Maps.',
     app: 'No necesitás instalar ninguna aplicación. El cliente puede acercar su teléfono al NFC o escanear el código QR.',
@@ -147,7 +147,7 @@
     entregas: 'Entregas o servicio a domicilio',
   };
   const STAFF = { '1-2': '1 a 2 personas', '3-5': '3 a 5 personas', '6-10': '6 a 10 personas', '10+': 'Más de 10 personas' };
-  const DEVICES = { cards: 'Tarjetas NFC + QR', stands: 'Stands NFC + QR', stickers: 'Stickers QR' };
+  const DEVICES = { cards: 'Tarjetas NFC + QR', stands: 'Stands NFC + QR', stickers: 'Stickers inteligentes NFC' };
   let interview = {};
   const track = (name, params) => {
     try {

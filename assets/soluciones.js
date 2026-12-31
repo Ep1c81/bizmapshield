@@ -15,6 +15,10 @@
  *   tarjetas-nfc-resenas-google-costa-rica.html (cards, FAQ, metadata): update them if that price changes.
  *   Do NOT store prices that are still pending approval here: this file is public, and anyone can
  *   read it in the browser even while priceApproved is false.
+ *
+ * OFFICIAL DEVICE PRICES (CRC): CONFIG.products. Every price on the site is rendered from here
+ *   (elements with data-price / data-edition) and used by the quote totals and the WhatsApp message.
+ *   IVA and delivery are not stated here: each quote confirms them.
  */
 (function () {
   'use strict';
@@ -28,6 +32,22 @@
       crecimiento: { name: 'BizMapShield Crecimiento', maxPoints: 5,        startingPrice: null, priceApproved: false },
       profesional: { name: 'BizMapShield Profesional', maxPoints: 10,       startingPrice: null, priceApproved: false },
       corporativo: { name: 'BizMapShield Corporativo', maxPoints: Infinity, startingPrice: null, priceApproved: false }
+    },
+
+    // Official device prices per unit, in colones. Editions: standard and premium (Premium Custom).
+    // KEYS in this file map to the product ids below (cards, stands, stickers).
+    // Sticker is a programmable NFC sticker (confirmed). Do not describe it as QR-only.
+    products: {
+      cards:    { name: { standard: 'Tarjeta NFC + QR',                premium: 'Tarjeta personalizada NFC + QR' },
+                  prices: { standard: 19900, premium: 29900 } },
+      stands:   { name: { standard: 'Stand NFC + QR',                   premium: 'Stand personalizado NFC + QR' },
+                  prices: { standard: 29900, premium: 44900 } },
+      stickers: { name: { standard: 'Sticker inteligente NFC',         premium: 'Sticker inteligente NFC personalizado' },
+                  prices: { standard: 7900,  premium: 12900 } }
+    },
+    editions: {
+      standard: { name: 'Standard' },
+      premium:  { name: 'Premium Custom' }
     },
 
     // Suggested devices per location. crmType: the business types the CRM already receives from Shieldy.
@@ -53,9 +73,9 @@
   var DEVICES = {
     cards:    ['tarjeta NFC + QR', 'tarjetas NFC + QR'],
     stands:   ['stand NFC + QR', 'stands NFC + QR'],
-    stickers: ['sticker QR', 'stickers QR']
+    stickers: ['sticker inteligente NFC', 'stickers inteligentes NFC']
   };
-  var LABELS = { cards: 'Tarjetas NFC + QR', stands: 'Stands NFC + QR', stickers: 'Stickers QR' };
+  var LABELS = { cards: 'Tarjetas NFC + QR', stands: 'Stands NFC + QR', stickers: 'Stickers inteligentes NFC' };
   var KEYS = ['cards', 'stands', 'stickers'];
 
   // ---------- Rules (pure functions) ----------
@@ -125,6 +145,33 @@
     return KEYS.map(function (k) { return '- ' + LABELS[k] + ': ' + quantities[k]; });
   }
 
+  // ---------- Prices ----------
+  function formatCRC(n) { return '₡' + Number(n).toLocaleString('en-US'); }
+
+  // Unit price of a device for an edition, or null when unknown
+  function unitPrice(key, edition) {
+    var p = CONFIG.products[key];
+    return p && Object.prototype.hasOwnProperty.call(p.prices, edition) ? p.prices[edition] : null;
+  }
+
+  // Commercial name of a device in an edition
+  function productName(key, edition) {
+    var p = CONFIG.products[key];
+    var ed = Object.prototype.hasOwnProperty.call(p.name, edition) ? edition : 'standard';
+    return p.name[ed];
+  }
+
+  // Reference total for the devices in a result (totals for all locations), using the official unit prices
+  function quote(result, edition) {
+    var ed = Object.prototype.hasOwnProperty.call(CONFIG.editions, edition) ? edition : 'standard';
+    var rows = KEYS.map(function (k) {
+      var unit = unitPrice(k, ed), qty = result.total[k];
+      return { key: k, name: productName(k, ed), qty: qty, unit: unit, subtotal: unit * qty };
+    });
+    var total = rows.reduce(function (sum, r) { return sum + r.subtotal; }, 0);
+    return { edition: ed, editionName: CONFIG.editions[ed].name, rows: rows, total: total };
+  }
+
   // extra: optional lines ("Áreas de atención: …") added by Shieldy
   function message(result, extra) {
     var many = result.locations > 1;
@@ -141,6 +188,14 @@
     }
     if (result.varies) {
       lines.push('', 'Mis sucursales necesitan configuraciones diferentes. Estas cantidades son de referencia: quiero una asesoría para definir cada sucursal.');
+    }
+    if (result.edition) {
+      var q = quote(result, result.edition);
+      lines = lines.concat('', 'Edición: ' + q.editionName, 'Referencia de equipos (precio unitario × cantidad):');
+      q.rows.forEach(function (r) {
+        if (r.qty > 0) lines.push('- ' + r.name + ': ' + r.qty + ' × ' + formatCRC(r.unit) + ' = ' + formatCRC(r.subtotal));
+      });
+      lines.push('Total referencial de equipos: ' + formatCRC(q.total), 'Impuestos, envío e instalación se confirman en la cotización.');
     }
     lines.push('', 'Solución recomendada: ' + CONFIG.packages[result.pkg].name);
     return lines.concat(extra || []).join('\n');
@@ -189,8 +244,17 @@
   window.BMS_SOLUCIONES = {
     config: CONFIG, clamp: clamp, recommend: recommend, compute: compute, fromInterview: fromInterview,
     listDevices: listDevices, message: message, whatsappUrl: whatsappUrl, publicPrice: publicPrice,
-    fromQuery: fromQuery, toQuery: toQuery
+    fromQuery: fromQuery, toQuery: toQuery, unitPrice: unitPrice, productName: productName, formatCRC: formatCRC, quote: quote
   };
+
+  // ---------- Official prices and names: rendered from CONFIG so every page shows the same values ----------
+  document.querySelectorAll('[data-price][data-edition]').forEach(function (el) {
+    var v = unitPrice(el.getAttribute('data-price'), el.getAttribute('data-edition'));
+    if (v !== null) el.textContent = formatCRC(v);
+  });
+  document.querySelectorAll('[data-product-name][data-edition]').forEach(function (el) {
+    el.textContent = productName(el.getAttribute('data-product-name'), el.getAttribute('data-edition'));
+  });
 
   // ---------- Package cards: prices appear only once approved ----------
   document.querySelectorAll('[data-pkg-price]').forEach(function (el) {
@@ -228,7 +292,10 @@
   function read() {
     var state = { industry: typeSelect.value, varies: varies.checked };
     FIELDS.forEach(function (f) { state[f] = inputs[f].value; });
-    return compute(state);
+    var r = compute(state);
+    var checked = form.querySelector('input[name="sb-edition"]:checked');
+    r.edition = checked ? checked.value : 'standard';
+    return r;
   }
 
   function showError(field) {
@@ -258,6 +325,15 @@
     byId('sb-out-points-label').textContent = r.points === 1 ? 'punto estratégico de captación' : 'puntos estratégicos de captación';
     byId('sb-out-math').textContent = r.locations > 1 ? r.perPoints + ' por sucursal × ' + r.locations + ' sucursales' : 'En 1 sucursal';
     byId('sb-out-pkg').textContent = r.pkg ? CONFIG.packages[r.pkg].name : 'Agregá al menos un punto de captación';
+
+    var q = quote(r, r.edition);
+    byId('sb-quote-edition').textContent = q.editionName;
+    q.rows.forEach(function (row) {
+      byId('sb-unit-' + row.key).textContent = formatCRC(row.unit);
+      byId('sb-q-' + row.key).textContent = row.qty;
+      byId('sb-sub-' + row.key).textContent = formatCRC(row.subtotal);
+    });
+    byId('sb-quote-total').textContent = formatCRC(q.total);
 
     FIELDS.forEach(function (f) {
       var value = clamp(f, inputs[f].value);
@@ -307,6 +383,9 @@
   typeSelect.addEventListener('change', function () { trackStart(); applyPreset(); });
   byId('sb-reset').addEventListener('click', applyPreset);
   varies.addEventListener('change', render);
+  form.querySelectorAll('input[name="sb-edition"]').forEach(function (radio) {
+    radio.addEventListener('change', function () { trackStart(); render(); });
+  });
 
   form.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-step]');

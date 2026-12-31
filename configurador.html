@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Diseñá tu sistema de reseñas en Google | BizMapShield</title>
-<meta name="description" content="Armá tu combinación de tarjetas NFC, stands y stickers QR por sucursal, mirá los puntos de captación y pedí tu cotización por WhatsApp." />
+<meta name="description" content="Armá tu combinación de tarjetas NFC, stands y stickers inteligentes NFC por sucursal, mirá los puntos de captación y pedí tu cotización por WhatsApp." />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="theme-color" content="#0d1b2a" />
 <link rel="canonical" href="https://bizmapshieldcr.com/configurador.html" />
@@ -15,19 +15,20 @@
 <meta property="og:locale" content="es_CR" />
 <meta property="og:url" content="https://bizmapshieldcr.com/configurador.html" />
 <meta property="og:title" content="Diseñá tu sistema de reseñas en Google | BizMapShield" />
-<meta property="og:description" content="Armá tu combinación de tarjetas NFC, stands y stickers QR por sucursal, mirá los puntos de captación y pedí tu cotización por WhatsApp." />
+<meta property="og:description" content="Armá tu combinación de tarjetas NFC, stands y stickers inteligentes NFC por sucursal, mirá los puntos de captación y pedí tu cotización por WhatsApp." />
 <meta property="og:image" content="https://bizmapshieldcr.com/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="BizMapShield: sistemas de captación de reseñas en Google con NFC y QR en Costa Rica" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Diseñá tu sistema de reseñas en Google | BizMapShield" />
-<meta name="twitter:description" content="Armá tu combinación de tarjetas NFC, stands y stickers QR por sucursal, mirá los puntos de captación y pedí tu cotización por WhatsApp." />
+<meta name="twitter:description" content="Armá tu combinación de tarjetas NFC, stands y stickers inteligentes NFC por sucursal, mirá los puntos de captación y pedí tu cotización por WhatsApp." />
 <meta name="twitter:image" content="https://bizmapshieldcr.com/assets/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/site.css" />
+<link rel="stylesheet" href="assets/pricing-editions.css" />
 <!-- shell:head -->
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="assets/shell.css" />
@@ -45,7 +46,7 @@
       "@id": "https://bizmapshieldcr.com/configurador.html#webpage",
       "url": "https://bizmapshieldcr.com/configurador.html",
       "name": "Diseñá tu sistema de reseñas en Google | BizMapShield",
-      "description": "Armá tu combinación de tarjetas NFC, stands y stickers QR por sucursal, mirá los puntos de captación y pedí tu cotización por WhatsApp.",
+      "description": "Armá tu combinación de tarjetas NFC, stands y stickers inteligentes NFC por sucursal, mirá los puntos de captación y pedí tu cotización por WhatsApp.",
       "inLanguage": "es-CR",
       "dateModified": "2026-12-08",
       "isPartOf": {
@@ -179,13 +180,18 @@
           </div>
           <div class="sb-row">
             <svg class="dev-ico" aria-hidden="true"><use href="#i-sticker"/></svg>
-            <label for="sb-stickers">Stickers QR<small>Para puertas, mesas o espejos</small></label>
+            <label for="sb-stickers">Stickers inteligentes NFC<small>Para puertas, mesas o espejos</small></label>
             <div class="sb-stepper">
-              <button type="button" data-step="-1" data-field="stickers" aria-label="Quitar: Stickers QR">−</button>
-              <input id="sb-stickers" type="number" inputmode="numeric" min="0" max="50" step="1" value="2" data-name="Stickers QR" aria-describedby="sb-error" />
-              <button type="button" data-step="1" data-field="stickers" aria-label="Agregar: Stickers QR">+</button>
+              <button type="button" data-step="-1" data-field="stickers" aria-label="Quitar: Stickers inteligentes NFC">−</button>
+              <input id="sb-stickers" type="number" inputmode="numeric" min="0" max="50" step="1" value="2" data-name="Stickers inteligentes NFC" aria-describedby="sb-error" />
+              <button type="button" data-step="1" data-field="stickers" aria-label="Agregar: Stickers inteligentes NFC">+</button>
             </div>
           </div>
+        </fieldset>
+        <fieldset class="sb-edition">
+          <legend>Edición</legend>
+          <label class="sb-edition-opt"><input type="radio" name="sb-edition" value="standard" checked /> <span><b>Standard</b><small>Configuración NFC y QR, conexión a reseñas de Google y asesoría</small></span></label>
+          <label class="sb-edition-opt"><input type="radio" name="sb-edition" value="premium" /> <span><b>Premium Custom</b><small>Todo lo de Standard, con logo, colores corporativos y diseño gráfico</small></span></label>
         </fieldset>
         <p class="sb-error" id="sb-error" role="alert" hidden></p>
         <button type="button" class="sb-reset" id="sb-reset">Volver a la combinación sugerida</button>
@@ -202,10 +208,21 @@
           <tbody>
             <tr><th scope="row">Tarjetas NFC + QR</th><td id="sb-per-cards">3</td><td id="sb-out-cards">3</td></tr>
             <tr><th scope="row">Stands NFC + QR</th><td id="sb-per-stands">1</td><td id="sb-out-stands">1</td></tr>
-            <tr><th scope="row">Stickers QR</th><td id="sb-per-stickers">2</td><td id="sb-out-stickers">2</td></tr>
+            <tr><th scope="row">Stickers inteligentes NFC</th><td id="sb-per-stickers">2</td><td id="sb-out-stickers">2</td></tr>
           </tbody>
         </table>
         <p class="sb-locs">Total de sucursales: <b id="sb-out-locations">1</b></p>
+        <table class="sb-quote">
+          <caption>Referencia de equipos según la edición elegida: <span id="sb-quote-edition">Standard</span></caption>
+          <thead><tr><th scope="col">Dispositivo</th><th scope="col">Precio unitario</th><th scope="col">Cantidad</th><th scope="col">Subtotal</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tarjeta NFC + QR</th><td id="sb-unit-cards"></td><td id="sb-q-cards"></td><td id="sb-sub-cards"></td></tr>
+            <tr><th scope="row">Stand NFC + QR</th><td id="sb-unit-stands"></td><td id="sb-q-stands"></td><td id="sb-sub-stands"></td></tr>
+            <tr><th scope="row">Sticker inteligente NFC</th><td id="sb-unit-stickers"></td><td id="sb-q-stickers"></td><td id="sb-sub-stickers"></td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="3">Total referencial de equipos</th><td id="sb-quote-total"></td></tr></tfoot>
+        </table>
+        <p class="calc-note">Precios referenciales de equipos. Impuestos, envío e instalación se confirman en tu cotización.</p>
         <p class="sb-varies-note" id="sb-varies-note" hidden>Tomamos estas cantidades como referencia y definimos cada sucursal con vos en una asesoría.</p>
         <div class="sb-pkg">
           <span>Solución recomendada</span>
