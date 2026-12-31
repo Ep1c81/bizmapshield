@@ -23,7 +23,7 @@
     { id: 'tarjeta-standard', key: 'cards',    edition: 'standard', type: 'tarjetas', img: 'assets/catalog/03-tarjeta-standard.webp',
       desc: 'Facilitá que tus clientes compartan su experiencia desde cualquier punto de atención.', alt: 'Tarjeta NFC + QR Standard' },
     { id: 'tarjeta-premium',  key: 'cards',    edition: 'premium',  type: 'tarjetas', img: 'assets/catalog/04-tarjeta-premium.webp',
-      desc: 'Una experiencia profesional personalizada con los colores y el logo de tu negocio.', alt: 'Tarjeta personalizada con la identidad de un negocio ficticio' },
+      desc: 'Una experiencia profesional personalizada con los colores y el logo de tu negocio.', alt: 'Tarjetas NFC + QR personalizadas de Diego’s Tour Pura Vida' },
     { id: 'sticker-standard', key: 'stickers', edition: 'standard', type: 'stickers', img: 'assets/catalog/05-sticker-standard.webp',
       desc: 'Aprovechá puntos estratégicos de tu establecimiento para facilitar nuevas reseñas.', alt: 'Sticker inteligente NFC Standard' },
     { id: 'sticker-premium',  key: 'stickers', edition: 'premium',  type: 'stickers', img: 'assets/catalog/06-sticker-premium.webp',
